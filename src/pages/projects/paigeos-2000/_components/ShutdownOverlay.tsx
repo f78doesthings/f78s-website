@@ -71,8 +71,10 @@ export function ShutdownOverlay({ onClose }: Props) {
 							name="power-action"
 							onChange={(ev) => setSelectedOption(ev.currentTarget.value)}
 						>
-							{powerOptions.map((option) => (
-								<option selected={selectedOption === option.title}>{option.title}</option>
+							{powerOptions.map((option, i) => (
+								<option key={i} selected={selectedOption === option.title}>
+									{option.title}
+								</option>
 							))}
 						</SelectWrapper>
 						<p>{selectedOptionInfo?.description}</p>

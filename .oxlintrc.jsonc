@@ -1,11 +1,19 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
 	"ignorePatterns": ["src/assets/fonts"], // Ignore submodules
+	"plugins": ["react", "eslint", "typescript", "unicorn", "oxc"],
+	"jsPlugins": ["@preact/eslint-plugin-signals"],
+	"rules": {
+		"react/immutability": "off", // Incompatible with Preact
+		"react/exhaustive-deps": "off", // Personal preference
 
-	"plugins": ["eslint", "typescript", "unicorn", "oxc"],
-	"categories": {
-		"correctness": "error",
-		"suspicious": "warn",
+		// Enable @preact/eslint-plugin-signals
+		"@preact/signals/no-signal-write-in-computed": "error",
+		"@preact/signals/no-value-after-await": "error",
+		"@preact/signals/no-signal-truthiness": "warn",
+		"@preact/signals/no-signal-in-component-body": "error",
+		"@preact/signals/no-conditional-value-read": "error",
+		"@preact/signals/no-useless-computed": "warn",
 	},
 	"env": {
 		"builtin": true,

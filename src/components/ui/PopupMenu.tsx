@@ -48,7 +48,7 @@ export function PopupMenu({
 	const [isOpen, setOpen] = useState(false);
 	let prevOpen = false;
 	const ref = useRef<HTMLDivElement>(null);
-	const menuItems = toChildArray(children).map((child) => <li>{child}</li>);
+	const menuItems = toChildArray(children).map((child, i) => <li key={i}>{child}</li>);
 
 	const openMenu = () => {
 		setOpen(true);

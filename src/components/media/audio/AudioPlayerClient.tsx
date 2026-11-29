@@ -8,7 +8,7 @@
 
 import { useSignal } from "@preact/signals";
 import { useSignalRef } from "@preact/signals/utils";
-import type { AudioHTMLAttributes, Ref } from "preact";
+import type { AudioHTMLAttributes } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import ErrorIcon from "~icons/fluent/error-circle-48-regular";
 

@@ -381,6 +381,7 @@ export function OSApp(props: OSAppProps) {
 							(wnd) =>
 								!wnd.isDialog && (
 									<button
+										key={wnd.handle}
 										class={clsx(focused.value === wnd.handle && styles.focused)}
 										onPointerDown={(ev) => ev.stopPropagation()}
 										onClick={() => {

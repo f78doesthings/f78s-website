@@ -148,7 +148,8 @@ export function AudioVisualizer<T = undefined>({
 
 	useSignalEffect(() => {
 		const ctx = canvas.current?.getContext("2d");
-		if (!ctx || !media.value?.source) {
+		const currentMedia = media.value;
+		if (!currentMedia?.source || !ctx) {
 			return undefined;
 		}
 
@@ -156,12 +157,12 @@ export function AudioVisualizer<T = undefined>({
 		let cleanup: () => void;
 		if (stereo) {
 			// Split the channels
-			const splitter = media.value.context.createChannelSplitter(2);
-			media.value.source.connect(splitter);
+			const splitter = currentMedia.context.createChannelSplitter(2);
+			currentMedia.source.connect(splitter);
 
 			// Send each channel to an analyser
 			for (let i = 0; i < splitter.numberOfOutputs; i++) {
-				const analyser = media.value.context.createAnalyser();
+				const analyser = currentMedia.context.createAnalyser();
 				splitter.connect(analyser, i);
 				analysers.push(analyser);
 			}
@@ -174,8 +175,8 @@ export function AudioVisualizer<T = undefined>({
 				}
 			};
 		} else {
-			const analyser = media.value.context.createAnalyser();
-			media.value.source.connect(analyser);
+			const analyser = currentMedia.context.createAnalyser();
+			currentMedia.source.connect(analyser);
 			analysers.push(analyser);
 
 			cleanup = () => {
@@ -190,7 +191,7 @@ export function AudioVisualizer<T = undefined>({
 		const visualizerContext: BaseVisualizerContext = {
 			analysers,
 			ctx,
-			media: media.value,
+			media: currentMedia,
 		};
 		const data = init?.(visualizerContext);
 		let prevWidth = ctx.canvas.width;

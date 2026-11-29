@@ -10,6 +10,8 @@ import { LICENSES, SITE_AUTHOR } from "../../../consts.tsx";
 import type { CopyrightInfo, LicenseType } from "../../../types.ts";
 import Link from "../../nav/Link.tsx";
 
+const NullComponent = () => undefined;
+
 /** Displays a notice of a work's licence. */
 export default function LicenseNotice({
 	license = "CC-BY-SA-4.0",
@@ -17,7 +19,7 @@ export default function LicenseNotice({
 	createdBy = SITE_AUTHOR,
 	source,
 }: CopyrightInfo) {
-	const { icons: Icons = () => undefined, title, type, url } = license ? LICENSES[license] : {};
+	const { icons: Icons = NullComponent, title, type, url } = license ? LICENSES[license] : {};
 
 	const MESSAGES: Record<LicenseType, string> = {
 		publicDomain: " Dedicated to the public domain under the ",
