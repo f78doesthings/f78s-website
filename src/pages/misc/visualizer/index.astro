@@ -16,12 +16,19 @@ import { VisualizerApp } from "./_VisualizerApp";
 const demos = [
 	[
 		"f78 - gaze upon the stars",
-		//@ts-ignore - I don't know why it's upset, it works fine...
+		import("../../../content/blog/gaze-upon-the-stars/assets/audio/gaze-upon-the-stars.webm"),
+	],
+	["f78 - starting up", import("../../../content/blog/starting-up/assets/audio/starting-up.webm")],
+	[
+		"f78 - hot off the press",
+		import("../../../content/blog/hot-off-the-press/assets/audio/hot-off-the-press.webm"),
+	],
+	[
+		"[Legacy AAC] f78 - gaze upon the stars",
 		import("../../../content/blog/gaze-upon-the-stars/assets/audio/gaze-upon-the-stars.m4a"),
 	],
 	[
-		"f78 - starting up",
-		//@ts-ignore
+		"[Legacy AAC] f78 - starting up",
 		import("../../../content/blog/starting-up/assets/audio/starting-up.m4a"),
 	],
 ] as const;
@@ -54,6 +61,7 @@ for (const [name, media] of demos) {
 		<div class="container">
 			<AudioFileIcon />
 			Drop an audio file here to load it
+			<small>(Press Escape to remove this overlay in case it gets stuck)</small>
 		</div>
 	</div>
 </Page>
@@ -109,6 +117,12 @@ for (const [name, media] of demos) {
 			margin-bottom: size(8);
 		}
 
+		small {
+			margin-top: size(4);
+			opacity: 0;
+			transition: opacity $anim-fade 2s;
+		}
+
 		@include preferences("light") {
 			background: radial-gradient(
 				color.adjust($mauve-100, $alpha: 0.8),
@@ -118,6 +132,10 @@ for (const [name, media] of demos) {
 
 		body.dragging-file > & {
 			opacity: 1;
+
+			small {
+				opacity: 1;
+			}
 
 			@include preferences("fx") {
 				backdrop-filter: blur(size(12));

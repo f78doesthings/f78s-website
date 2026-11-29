@@ -19,7 +19,7 @@ export function OscilloscopeVisualizer(props: VisualizerProps) {
 	 *
 	 * Increasing this improves {@linkcode zeroTrigger} functionality at the cost of performance.
 	 */
-	const sampleWindow = 8192;
+	const sampleWindow = 4096;
 
 	/** Automatically zooms in and out vertically depending on the volume of the incoming signal. */
 	const autoZoom = true;
@@ -46,7 +46,7 @@ export function OscilloscopeVisualizer(props: VisualizerProps) {
 	 * Lowering this too much can reduce {@linkcode zeroTrigger} performance. Only has an effect if
 	 * {@linkcode zeroTrigger} is enabled.
 	 */
-	const horizontalZoom = 4;
+	const horizontalZoom = 2;
 
 	//#endregion
 

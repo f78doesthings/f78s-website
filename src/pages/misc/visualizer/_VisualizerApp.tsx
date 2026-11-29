@@ -8,14 +8,27 @@
 
 import { useSignal } from "@preact/signals";
 import { useSignalRef } from "@preact/signals/utils";
+import type { ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
+import TuxLogo from "~icons/devicon/linux";
+import SupportedIcon from "~icons/fluent/checkmark-circle-20-regular";
+import NotApplicableIcon from "~icons/fluent/circle-hint-20-regular";
 import SystemAudioIcon from "~icons/fluent/desktop-speaker-20-regular";
+import NotSupportedIcon from "~icons/fluent/dismiss-circle-20-regular";
 import AudioFileIcon from "~icons/fluent/document-20-regular";
 import MicrophoneIcon from "~icons/fluent/mic-20-regular";
 import DemoIcon from "~icons/fluent/music-note-2-20-regular";
 import StartCaptureIcon from "~icons/fluent/record-20-regular";
 import StopCaptureIcon from "~icons/fluent/record-stop-20-regular";
+import PartialSupportIcon from "~icons/fluent/subtract-circle-20-regular";
+import SafariLogo from "~icons/icon-park/browser-safari";
+import AndroidLogo from "~icons/logos/android-icon";
+import IOSLogo from "~icons/logos/apple";
+import ChromeLogo from "~icons/logos/chrome";
+import MacOSLogo from "~icons/logos/macos-icon";
+import WindowsLogo from "~icons/logos/microsoft-windows-icon";
 import WarningEmoji from "~icons/noto/warning";
+import FirefoxLogo from "~icons/thesvg-color/firefox-browser";
 
 import { VisualizerSelector } from "../../../components/media/audio/visualizers/VisualizerSelector";
 import { MediaControls } from "../../../components/media/utils/MediaControls";
@@ -51,22 +64,86 @@ const INPUT_SOURCES = {
 	},
 	demo: {
 		icon: DemoIcon,
-		title: "Demo (low quality)",
+		title: "Demo",
 		description: "Quickly try out the visualizer with an audio file from the website.",
 	},
 	microphone: {
 		icon: MicrophoneIcon,
-		title: "Microphone Input (alpha)",
+		title: "Microphone (beta)",
 		description: "Visualize audio coming from your microphone.",
 	},
 	system: {
 		icon: SystemAudioIcon,
-		title: "System Audio (alpha, limited support)",
+		title: "System Audio (limited support)",
 		description: "Visualize audio from a browser tab or your system.",
 	},
 } satisfies Record<string, InputSourceInfo>;
 
 type InputSource = keyof typeof INPUT_SOURCES;
+
+interface SupportDisplayProps {
+	children?: ComponentChildren;
+	legend?: boolean;
+}
+
+interface BaseSupportDisplayProps extends SupportDisplayProps {
+	id: string;
+	description: string;
+	icon: ComponentChildren;
+}
+
+function SupportDisplay({ children, legend, id, description, icon }: BaseSupportDisplayProps) {
+	const column = (
+		<td class={styles[id]} title={description}>
+			{icon}
+			{children}
+		</td>
+	);
+	return legend ? (
+		<tr>
+			{column}
+			<td>{description}</td>
+		</tr>
+	) : (
+		column
+	);
+}
+
+const Supported = (props: SupportDisplayProps) => (
+	<SupportDisplay
+		id="supported"
+		description="Fully supported"
+		icon={<SupportedIcon />}
+		{...props}
+	/>
+);
+
+const PartialSupport = (props: SupportDisplayProps) => (
+	<SupportDisplay
+		id="partial-support"
+		description="Partial support; can only capture other browser tabs"
+		icon={<PartialSupportIcon />}
+		{...props}
+	/>
+);
+
+const NotSupported = (props: SupportDisplayProps) => (
+	<SupportDisplay
+		id="not-supported"
+		description="Not supported"
+		icon={<NotSupportedIcon />}
+		{...props}
+	/>
+);
+
+const NotApplicable = (props: SupportDisplayProps) => (
+	<SupportDisplay
+		id="not-applicable"
+		description="Not applicable; the browser doesn't support this OS"
+		icon={<NotApplicableIcon />}
+		{...props}
+	/>
+);
 
 export function VisualizerApp({ demoSources }: Props) {
 	const [inputSource, setInputSource] = useState<InputSource>("file");
@@ -81,6 +158,7 @@ export function VisualizerApp({ demoSources }: Props) {
 	const contentContainer = useSignalRef<HTMLDivElement | null>(null);
 	const mediaAnimation = useSignal<MediaShortcutAnimation>({});
 
+	const isPaused = useSignal(true);
 	const media = useSignal<MediaContext>();
 	const src = useSignal("");
 	const activeStream = useSignal<MediaStreamAudioSourceNode>();
@@ -150,6 +228,7 @@ export function VisualizerApp({ demoSources }: Props) {
 			...media.value,
 			source,
 		};
+		isPaused.value = true;
 	}, [inputSource]);
 
 	useEventTarget(
@@ -207,6 +286,7 @@ export function VisualizerApp({ demoSources }: Props) {
 			on("dragleave", (ev) => {
 				// A ton of bogus events are fired here, so we need to check if either the mouse
 				// moved off the screen, or the user actually stopped dragging
+				// BUG: having a window overlap with the browser may cause the drag overlay to get stuck
 
 				const movedOffscreen =
 					ev.clientX < 0 ||
@@ -220,6 +300,26 @@ export function VisualizerApp({ demoSources }: Props) {
 					document.body.classList.remove("dragging-file");
 				}
 			});
+
+			on(
+				"keydown",
+				(ev) => {
+					if (ev.key === "Escape") {
+						document.body.classList.remove("dragging-file");
+					}
+				},
+				{ capture: true },
+			);
+		},
+	);
+
+	useEventTarget(
+		() => audio.current,
+		(on) => {
+			on("play", () => (isPaused.value = false));
+			on("pause", () => (isPaused.value = true));
+			on("ended", () => (isPaused.value = true));
+			on("loadstart", () => (isPaused.value = true));
 		},
 	);
 
@@ -229,7 +329,7 @@ export function VisualizerApp({ demoSources }: Props) {
 				<strong>First, select the audio source you want to use:</strong>
 			</p>
 			{Object.entries(INPUT_SOURCES).map(([k, v]) => (
-				<label class={styles["input-source"]}>
+				<label class={styles["input-source"]} key={k}>
 					<input
 						type="radio"
 						key={k}
@@ -300,22 +400,144 @@ export function VisualizerApp({ demoSources }: Props) {
 					</small>
 				</p>
 			)}
+			{inputSource === "demo" && (
+				<>
+					<label>
+						Choose one of these audio clips from the website:
+						<select
+							class={styles["demo-picker"]}
+							onChange={(ev) => {
+								src.value = ev.currentTarget.value;
+							}}
+						>
+							<option disabled selected></option>
+							{demoSources.map(([name, newSrc], i) => (
+								<option key={i} value={newSrc} selected={src.value === newSrc}>
+									{name}
+								</option>
+							))}
+						</select>
+					</label>
+					<p>
+						These are now encoded as <b>160kbps Opus</b> files{" "}
+						<span class="text-dim">(the actual bitrate is usually a bit higher)</span>. The quality
+						should be sufficient for most people, but audiophiles may want to consider supplying
+						their own lossless audio files instead.
+					</p>
+					<p>
+						<small>
+							Files marked with <code>[Legacy AAC]</code> are left over from when the website used
+							to encode audio as 128kbps AAC, and are kept here for reference. If you want to do a
+							listening comparison, go to the{" "}
+							<Link href={"/version/0.5.0-beta.1#media-enhancements"}>
+								changelog page for 0.5.0-beta.1
+							</Link>
+							.
+						</small>
+					</p>
+				</>
+			)}
 			{inputSource === "system" && (
-				<blockquote>
-					<WarningEmoji style={{ verticalAlign: "middle" }} /> This feature currently has{" "}
-					<Link
-						external
-						href="https://caniuse.com/mdn-api_mediadevices_getdisplaymedia_audio_capture_support"
-					>
-						very poor browser support
-					</Link>
-					. You might have better luck using the microphone source.
-					<br />
-					<small>
-						As of October 2026, it only works in Chromium, and Mac/Linux users may only capture
-						audio from other tabs this way.
-					</small>
-				</blockquote>
+				<>
+					<p>
+						<WarningEmoji /> Capturing system audio this way is <strong>poorly supported</strong> in
+						browsers. You may have better luck piping system audio through a virtual microphone.
+					</p>
+					<p>
+						Here are my findings so far as of November 2026, but you can also check{" "}
+						<Link
+							external
+							href="https://caniuse.com/mdn-api_mediadevices_getdisplaymedia_audio_capture_support"
+						>
+							Can I use
+						</Link>{" "}
+						for more up-to-date information{" "}
+						<small>
+							(though it may claim it's not fully supported in Chrome on macOS, which is false
+							according to the footnote below)
+						</small>
+						:
+					</p>
+					<table class={styles["system-audio-support"]}>
+						<thead>
+							<tr>
+								<th></th>
+								<th>
+									<WindowsLogo /> Windows
+								</th>
+								<th>
+									<MacOSLogo fill="currentcolor" /> macOS
+								</th>
+								<th>
+									<TuxLogo /> Linux
+								</th>
+								<th>
+									<AndroidLogo /> Android
+								</th>
+								<th>
+									<IOSLogo fill="currentcolor" /> iOS
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th>
+									<ChromeLogo /> Chrome
+								</th>
+								<Supported />
+								<Supported>
+									<sup>
+										<Link href="#user-content-fn-1" data-footnote-ref>
+											1
+										</Link>
+									</sup>
+								</Supported>
+								<PartialSupport />
+								<NotSupported />
+								<NotSupported />
+							</tr>
+							<tr>
+								<th>
+									<FirefoxLogo /> Firefox
+								</th>
+								<NotSupported />
+								<NotSupported />
+								<NotSupported />
+								<NotSupported />
+								<NotSupported />
+							</tr>
+							<tr>
+								<th>
+									<SafariLogo /> Safari
+								</th>
+								<NotApplicable />
+								<NotSupported />
+								<NotApplicable />
+								<NotApplicable />
+								<NotSupported />
+							</tr>
+						</tbody>
+					</table>
+					<table class={styles["support-legend"]}>
+						<tbody>
+							<Supported legend />
+							<PartialSupport legend />
+							<NotSupported legend />
+							<NotApplicable legend />
+						</tbody>
+					</table>
+					<ol id="footnotes">
+						<li id="user-content-fn-1">
+							Requires at least Chromium 141 and macOS 14.2.{" "}
+							<Link
+								external
+								href="https://blog.addpipe.com/getdisplaymedia-allows-capturing-the-screen-with-system-sounds-on-chrome-on-macos/"
+							>
+								Source
+							</Link>
+						</li>
+					</ol>
+				</>
 			)}
 			{(inputSource === "microphone" || inputSource === "system") && (
 				<button
@@ -342,16 +564,27 @@ export function VisualizerApp({ demoSources }: Props) {
 										audio: AUDIO_SETTINGS,
 									});
 
-						if (!media.value || !audio.current) {
+						const tracks = stream.getAudioTracks();
+						const currentMedia = media.peek();
+						if (!currentMedia || !audio.current || tracks.length === 0) {
+							console.warn("Failed to get audio stream, aborting");
 							return unloadAudio(stream);
+						}
+
+						for (const track of tracks) {
+							track.addEventListener("ended", () => {
+								console.info("An audio track has ended. Stopping the capture.");
+								unloadAudio();
+							});
 						}
 
 						// Note that we do not hook up this stream to the amplifier/output,
 						// as that might result in a nasty feedback loop.
-						const source = media.value.context.createMediaStreamSource(stream);
+						const source = currentMedia.context.createMediaStreamSource(stream);
 						activeStream.value = source;
+						isPaused.value = false;
 						media.value = {
-							...media.value,
+							...currentMedia,
 							source,
 						};
 					}}
@@ -367,31 +600,16 @@ export function VisualizerApp({ demoSources }: Props) {
 					)}
 				</button>
 			)}
-			{inputSource === "demo" && (
-				<>
-					<label>
-						Choose one of these audio clips from the website:{" "}
-						<select
-							onChange={(ev) => {
-								src.value = ev.currentTarget.value;
-							}}
-						>
-							<option disabled selected></option>
-							{demoSources.map(([name, newSrc], i) => (
-								<option key={i} value={newSrc} selected={src.value === newSrc}>
-									{name}
-								</option>
-							))}
-						</select>
-					</label>
-					<p style={{ marginTop: "0" }}>
-						<small>
-							These are 128kbps AAC files, so the quality is not great; consider using your own
-							audio files instead. You may also need to refresh the page after loading the clip once
-							to be able to seek properly.
-						</small>
-					</p>
-				</>
+			{inputSource === "microphone" && (
+				<p>
+					This will always use your default microphone. Support for choosing a different microphone
+					may be added in the future.
+					<br />
+					<small>
+						Linux users should be able to use <strong>PulseAudio Volume Control</strong> to change
+						the microphone your browser uses, or even allow it to capture system audio.
+					</small>
+				</p>
 			)}
 
 			<p>
@@ -399,7 +617,7 @@ export function VisualizerApp({ demoSources }: Props) {
 			</p>
 			<div class={styles["visualizer-app"]} ref={root} tabIndex={0}>
 				<div class={styles.content} ref={contentContainer}>
-					<VisualizerSelector media={media} class={styles.visualizer} noPause />
+					<VisualizerSelector media={media} class={styles.visualizer} paused={isPaused} noPause />
 					<MediaShortcutResponse animation={mediaAnimation.value} />
 				</div>
 				<MediaControls
