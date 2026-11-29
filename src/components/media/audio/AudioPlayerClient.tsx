@@ -28,9 +28,6 @@ import styles from "./AudioPlayerClient.module.scss";
 type Props = Replace<
 	Omit<AudioHTMLAttributes, "children">,
 	CopyrightInfo & {
-		/** Allows you to obtain a reference to the audio element. */
-		audioRef?: Ref<HTMLAudioElement>;
-
 		class?: string;
 
 		/** If present, visualizers keep running even if the audio is paused. */
@@ -50,7 +47,7 @@ export function AudioPlayerClient({
 	class: className = "",
 	keepRunningVisualizers,
 	checkIfLoaded = false,
-	audioRef,
+	ref,
 	...props
 }: Props) {
 	const audio = useRef<HTMLAudioElement>(null);
@@ -133,7 +130,7 @@ export function AudioPlayerClient({
 				mediaAnimation={mediaAnimation}
 			/>
 
-			<audio src={src} ref={wrapRefs(audio, audioRef)} preload="metadata" {...props} />
+			<audio src={src} ref={wrapRefs(audio, ref)} preload="metadata" {...props} />
 		</div>
 	);
 }

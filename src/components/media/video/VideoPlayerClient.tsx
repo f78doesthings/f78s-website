@@ -13,7 +13,7 @@ import { useEffect, useRef } from "preact/hooks";
 import ErrorIcon from "~icons/fluent/error-circle-48-regular";
 
 import { createMediaContext, type MediaContext } from "../../../scripts/utils/audio";
-import { useEventTarget } from "../../../scripts/utils/preact";
+import { useEventTarget, wrapRefs } from "../../../scripts/utils/preact";
 import type { Replace, CopyrightInfo } from "../../../types";
 import { OverlayContainer } from "../../ui/OverlayContainer";
 import { VisualizerSelector } from "../audio/visualizers/VisualizerSelector";
@@ -29,7 +29,7 @@ type Props = Replace<
 		class?: string;
 
 		/** The source URL of the video file. */
-		src: string;
+		src?: string;
 
 		/** Whether to show an error to the user if no media has been loaded. */
 		checkIfLoaded?: boolean;
@@ -46,6 +46,7 @@ type Props = Replace<
 /** The client-side portion of VideoPlayer. Use VideoPlayer in pages instead. */
 export function VideoPlayerClient({
 	src,
+	ref,
 	class: className = "",
 	checkIfLoaded = false,
 	visualizer = "fullscreen",
@@ -123,7 +124,7 @@ export function VideoPlayerClient({
 			forceOverlays={isPaused.value}
 			lockBottom={!isFullscreen.value}
 			onOverlayChange={(overlaying) => (isOverlaying.value = overlaying)}
-			top={isFullscreen.value && <MediaInfoOverlay src={src} {...props} />}
+			top={isFullscreen.value && src && <MediaInfoOverlay src={src} {...props} />}
 			bottom={
 				<MediaControls
 					media={mediaConnection}
@@ -135,6 +136,7 @@ export function VideoPlayerClient({
 				/>
 			}
 		>
+			{/* oxlint-disable-next-line react/refs */}
 			{(hasErrored.value ?? (checkIfLoaded && !video.current?.src)) && (
 				<div class="media-error-overlay">
 					<ErrorIcon />
@@ -145,7 +147,13 @@ export function VideoPlayerClient({
 					</p>
 				</div>
 			)}
-			<video src={src} ref={video} preload="metadata" class={styles.video} {...props} />
+			<video
+				src={src}
+				ref={wrapRefs(video, ref)}
+				preload="metadata"
+				class={styles.video}
+				{...props}
+			/>
 			{visualizer !== "never" && (
 				<VisualizerSelector
 					media={mediaConnection}

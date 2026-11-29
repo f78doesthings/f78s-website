@@ -1,0 +1,253 @@
+---
+/*
+ * Copyright (c) 2026 f78.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+import * as fs from "node:fs/promises";
+import * as path from "node:path";
+
+import { formatSize } from "../../../scripts/utils";
+import { truncate } from "../../../scripts/utils";
+import { type ComparisonFile, type ComparisonSource, MediaComparer } from "./MediaComparer";
+
+const sourceMap = [
+	[
+		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/audio/*.m4a", {
+			eager: true,
+			import: "default",
+		}),
+		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/audio/*.webm", {
+			eager: true,
+			import: "default",
+		}),
+	],
+	[
+		import.meta.glob<string>("../../../content/blog/starting-up/assets/audio/*.m4a", {
+			eager: true,
+			import: "default",
+		}),
+		import.meta.glob<string>("../../../content/blog/starting-up/assets/audio/*.webm", {
+			eager: true,
+			import: "default",
+		}),
+	],
+	[
+		import.meta.glob<string>("../../../pages/projects/paigeos-2000/assets/audio/*.m4a", {
+			eager: true,
+			import: "default",
+		}),
+		import.meta.glob<string>("../../../pages/projects/paigeos-2000/assets/audio/*.webm", {
+			eager: true,
+			import: "default",
+		}),
+	],
+	[
+		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/video/*.mp4", {
+			eager: true,
+			import: "default",
+		}),
+		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/video/*.webm", {
+			eager: true,
+			import: "default",
+		}),
+	],
+	[
+		import.meta.glob<string>(
+			"../../../content/blog/gaze-upon-the-stars/music-video/assets/video/*.mp4",
+			{
+				eager: true,
+				import: "default",
+			},
+		),
+		import.meta.glob<string>(
+			"../../../content/blog/gaze-upon-the-stars/music-video/assets/video/*.webm",
+			{
+				eager: true,
+				import: "default",
+			},
+		),
+	],
+];
+
+console.debug();
+
+async function getStats(filePath: string, src: string): Promise<ComparisonFile> {
+	const resolvedPath = path.resolve(import.meta.dirname, filePath);
+	const stats = await fs.stat(resolvedPath);
+	return {
+		src,
+		name: path.basename(filePath),
+		size: stats.size,
+	};
+}
+
+const sources: ComparisonSource[] = [];
+let totalMP4Size = 0;
+let totalWebMSize = 0;
+let minSizeChange = Infinity;
+let maxSizeChange = 0;
+let minSize = Infinity;
+let maxSize = 0;
+for (const [mp4Imports, webmImports] of sourceMap) {
+	for (const mp4Path in mp4Imports) {
+		const isVideo = mp4Path.endsWith(".mp4");
+		const webmPath = mp4Path.replace(isVideo ? ".mp4" : ".m4a", ".webm");
+		const mp4 = await getStats(mp4Path, mp4Imports[mp4Path]);
+		const webm = await getStats(webmPath, webmImports[webmPath]);
+		const sizeChange = webm.size / mp4.size - 1;
+
+		totalMP4Size += mp4.size;
+		totalWebMSize += webm.size;
+		if (sizeChange < minSizeChange) {
+			minSizeChange = sizeChange;
+		}
+		if (sizeChange > maxSizeChange) {
+			maxSizeChange = sizeChange;
+		}
+		if (mp4.size < minSize) {
+			minSize = mp4.size;
+		}
+		if (webm.size > maxSize) {
+			maxSize = webm.size;
+		}
+
+		sources.push({
+			mp4,
+			webm,
+			isVideo,
+			sizeChange,
+		});
+	}
+}
+
+const averageSizeChange = totalWebMSize / totalMP4Size - 1;
+function getSizeChangeStyles(sizeChange: number) {
+	const percent = (sizeChange - minSizeChange) / (maxSizeChange - minSizeChange);
+	return {
+		"--percent": `${truncate(percent * 100, 1)}%`,
+	};
+}
+
+function getSizeStyles(size: number) {
+	const percent = (size - minSize) / (maxSize - minSize);
+	return {
+		"--percent": truncate(Math.sqrt(percent), 3),
+	};
+}
+---
+
+<MediaComparer client:visible sources={sources} />
+
+<slot />
+<table>
+	<thead>
+		<tr>
+			<th>File</th>
+			<th>Before</th>
+			<th>After</th>
+			<th>Change</th>
+		</tr>
+	</thead>
+	<tbody>
+		{sources.map((v) => (
+			<tr>
+				<td>{v.mp4.name}</td>
+				<td style={getSizeStyles(v.mp4.size)}>{formatSize(v.mp4.size)}</td>
+				<td style={getSizeStyles(v.webm.size)}>{formatSize(v.webm.size)}</td>
+				<td style={getSizeChangeStyles(v.sizeChange)}>
+					{truncate(v.sizeChange, 1, false, { style: "percent", signDisplay: "exceptZero" })}
+				</td>
+			</tr>
+		))}
+	</tbody>
+	<tfoot>
+		<tr>
+			<td>Average</td>
+			<td>{formatSize(totalMP4Size / sources.length)}</td>
+			<td>{formatSize(totalWebMSize / sources.length)}</td>
+			<td rowspan="2" style={getSizeChangeStyles(averageSizeChange)}>
+				{truncate(averageSizeChange, 1, false, { style: "percent", signDisplay: "exceptZero" })}
+			</td>
+		</tr>
+		<tr>
+			<td>Total</td>
+			<td>{formatSize(totalMP4Size)}</td>
+			<td>{formatSize(totalWebMSize)}</td>
+		</tr>
+	</tfoot>
+</table>
+
+<style lang="scss">
+	@use "../../../styles/utils" as *;
+	@use "../../../styles/colors" as *;
+
+	table {
+		font: 350 size(14) var(--font-mono);
+
+		border-collapse: collapse;
+		margin-bottom: size(8);
+	}
+
+	thead,
+	tfoot {
+		color: var(--color-heading);
+		font-weight: 550;
+	}
+
+	tbody {
+		border-block: size(1) solid var(--color-border);
+
+		td:nth-child(2),
+		td:nth-child(3) {
+			opacity: calc(0.78 + var(--percent) * 0.22);
+		}
+	}
+
+	tr {
+		&:nth-child(even) {
+			background-color: var(--color-component);
+		}
+
+		&:not(:last-child) {
+			border-bottom: size(1) solid color-mix(in srgb, var(--color-border), transparent);
+		}
+	}
+
+	th,
+	td {
+		padding: size(4) size(8);
+	}
+
+	td {
+		white-space: pre;
+
+		&:nth-child(2) {
+			color: var(--color-dim);
+		}
+
+		&:nth-child(4) {
+			--start-color: #{$yellow-350};
+			--end-color: #{$red-500};
+			color: color-mix(in oklch, var(--start-color), var(--end-color) var(--percent));
+
+			@include preferences("light") {
+				--start-color: #{$yellow-550};
+				--end-color: #{$red-650};
+			}
+
+			@media (prefers-contrast: more) {
+				--start-color: #{$yellow-250};
+				--end-color: #{$red-350};
+
+				@include preferences("light") {
+					--start-color: #{$yellow-650};
+					--end-color: #{$red-750};
+				}
+			}
+		}
+	}
+</style>

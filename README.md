@@ -37,11 +37,14 @@ strike a good balance between compression and quality for each file.
   - The **image viewer** always displays (and downloads) the **source image**, which is typically in
     **WebP** or **AVIF** format. Both of these formats are Baseline Widely available, so if your
     browser doesn't support it, this website likely won't support your browser anyway.
-- **Video** and **audio** are currently encoded as **H.264** and **AAC** respectively, using an
-  **MP4** container. I use FFmpeg to encode these, with the help of
-  [this script](./scripts/convert.ts) (available through `npm run convert`).
-  - _I am aware that WebM media (VP9/Opus) is getting there in terms of support, and will probably
-    make the switch to it some time soon._
+- **Video** and **audio** will now be encoded as **VP9** and **Opus** respectively, using a **WebM**
+  container. I use FFmpeg to encode these, with the help of [this script](./scripts/convert.ts)
+  (available through `npm run convert`).
+  - AV1 will not be considered for now since support for it can be iffy, especially with Safari and
+    on older devices.
+  - Before 29 November 2026, media was encoded as MP4 (H.264/AAC). These old MP4 versions will not
+    be removed to allow for side-by-side comparisons on the website. They will forever take up space
+    in Git regardless.
 
 ## Improvements over the old Jekyll site
 
@@ -57,6 +60,7 @@ strike a good balance between compression and quality for each file.
 - A quite in-depth preferences page for you to tweak the website to your liking
   - More settings will be added over time.
 - Several modern features provided by Astro, like page transitions and responsive images
+- Experimental custom media players, featuring a fancy audio visualizer
 - And much more!
 
 ## Looking to clone this repository?

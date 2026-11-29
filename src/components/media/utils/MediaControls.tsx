@@ -293,7 +293,7 @@ export function MediaControls({
 		// This tends to happen after a page transition.
 		if (
 			media.value &&
-			media.value.src &&
+			media.value.getAttribute("src") &&
 			media.value.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
 		) {
 			console.debug("Media was not loaded properly, forcing a load", media.value);

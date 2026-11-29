@@ -1,0 +1,30 @@
+/*
+ * Copyright (c) 2026 f78.
+ * 
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+@use "../../../styles/utils" as *;
+
+.picker {
+	display: block;
+	margin-bottom: size(16);
+
+	select {
+		display: block;
+		margin-top: size(4);
+	}
+}
+
+.link-setting {
+	display: flex;
+	align-items: center;
+	gap: size(8);
+	margin-bottom: size(12);
+}
+
+.media-players > :last-child {
+	margin-bottom: 0;
+}
