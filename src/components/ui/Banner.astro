@@ -8,6 +8,7 @@
  */
 
 // Displays a banner on the top of the page.
+import DismissIcon from "~icons/fluent/dismiss-20-regular";
 
 interface Props {
 	/**
@@ -24,8 +25,10 @@ const { id } = Astro.props;
 <div data-banner={id ?? ""} class:list={{ visible: id === undefined }}>
 	<slot />
 	{id && (
-		<button>
-			<slot name="dismiss-button">Got it!</slot>
+		<button class="dismiss-button" title="Dismiss">
+			<slot name="dismiss-button">
+				<DismissIcon />
+			</slot>
 		</button>
 	)}
 </div>
@@ -45,16 +48,21 @@ const { id } = Astro.props;
 			) ?? [];
 
 		for (const banner of banners) {
-			const bannerButton = banner?.querySelector("button");
+			const dismissButtons = banner.querySelectorAll<HTMLElement>("a, button");
 			const id = banner.dataset.banner;
-			if (!bannerButton || !id) {
+			if (dismissButtons.length === 0 || !id) {
 				// The banner is not dismissible
 				continue;
 			}
 
 			if (!dismissedBanners.includes(id)) {
 				banner.classList.add("visible");
-				bannerButton.addEventListener(
+				for (const button of dismissButtons) {
+					if (button.dataset.noBannerDismiss) {
+						continue;
+					}
+
+					button.addEventListener(
 					"click",
 					() => {
 						banner.classList.remove("visible");
@@ -63,6 +71,7 @@ const { id } = Astro.props;
 					},
 					{ once: true },
 				);
+				}
 			}
 		}
 	}
@@ -71,7 +80,8 @@ const { id } = Astro.props;
 	setupBanners();
 	defineDevTool("resetBanners", () => {
 		localStorage.removeItem(DISMISSED_BANNERS_KEY);
-		console.info("Successfully reset dismissed banners. Refresh to see the effect.");
+		console.info("Successfully reset dismissed banners.");
+		setupBanners();
 	});
 </script>
 
@@ -87,12 +97,13 @@ const { id } = Astro.props;
 		top: $header-height;
 
 		width: 100%;
+		min-height: size(40);
 		display: none;
 		align-items: center;
 		justify-content: center;
 
 		gap: size(8);
-		padding: size(10) $page-margin;
+		padding: size(10) size(52) size(10) $page-margin;
 		margin: 0 (-$page-margin);
 		z-index: 1900;
 
@@ -141,7 +152,35 @@ const { id } = Astro.props;
 			}
 		}
 
-		button {
+		:where(button.dismiss-button) {
+			position: absolute;
+			top: 50%;
+			right: size(12);
+			transform: translateY(-50%);
+
+			background: none;
+			border: none;
+			line-height: 0;
+
+			width: size(40);
+			height: size(40);
+			border-radius: $radius-full;
+			flex-shrink: 0;
+
+			@include btn-transparent;
+		}
+
+		@media (pointer: coarse) {
+			min-height: size(48);
+
+			:where(button.dismiss-button) {
+				width: size(48);
+				height: size(48);
+				right: size(8);
+			}
+		}
+
+		button:not(.dismiss-button) {
 			--hover-text: #{$red-950};
 
 			padding: size(4) size(10);

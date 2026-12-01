@@ -84,7 +84,7 @@ const { headings, showTopHeading, showDiscussHeading, ...cid } = Astro.props;
 	function updateHeadings() {
 		// Find the last link that hasn't gone too far up the screen
 		const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
-		const nextSectionBoundary = scrollPadding + (innerHeight - scrollPadding) * 0.3;
+		const nextSectionBoundary = scrollPadding + (innerHeight - scrollPadding) / 6;
 		const activeIndex =
 			headings.findIndex(
 				([, heading]) => heading.getBoundingClientRect().top >= nextSectionBoundary,
@@ -94,7 +94,8 @@ const { headings, showTopHeading, showDiscussHeading, ...cid } = Astro.props;
 		// Update the sidebar links
 		for (const [link, heading] of headings) {
 			const rect = heading.getBoundingClientRect();
-			const isOnScreen = rect.bottom >= 0 && rect.top <= document.documentElement.clientHeight;
+			const isOnScreen =
+				rect.top >= nextSectionBoundary && rect.top <= document.documentElement.clientHeight;
 			link.classList.toggle("active", link === activeLink || isOnScreen);
 
 			// If the browser didn't feel like scrolling the heading into view, then do so manually

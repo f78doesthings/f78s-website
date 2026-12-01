@@ -100,6 +100,8 @@ export type UpdateSize = (typeof UPDATE_SIZE_TYPES)[number];
 export interface UpdateSizeInfo {
 	longTitle: string;
 	shortTitle: string;
+	description: string;
+	flavorText: [string, string];
 	icon: IconComponent;
 	emoji: IconComponent;
 }

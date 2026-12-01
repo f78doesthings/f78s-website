@@ -115,28 +115,38 @@ export const PRERELEASE_TYPES: Record<PrereleaseType, PrereleaseInfo> = {
 };
 
 export const UPDATE_SIZE_TYPES = ["hotfix", "minor", "regular", "major"] as const;
+
 export const UPDATE_SIZES: Record<UpdateSize, UpdateSizeInfo> = {
 	hotfix: {
 		longTitle: "Tiny update / Hotfix",
 		shortTitle: "Tiny/Hotfix",
+		description:
+			"An update that brings some bugfixes, very small tweaks or behind-the-scenes changes.",
+		flavorText: ["is here to fix some bugs.", "See what got fixed"],
 		icon: HotfixIcon,
 		emoji: HotfixEmoji,
 	},
 	minor: {
 		longTitle: "Minor update",
 		shortTitle: "Minor",
+		description: "An update containing some minor changes.",
+		flavorText: ["has released.", "See what changed"],
 		icon: MinorUpdateIcon,
 		emoji: MinorUpdateEmoji,
 	},
 	regular: {
 		longTitle: "Regular update",
 		shortTitle: "Regular",
+		description: "An update that adds a new major feature or expands upon some.",
+		flavorText: ["just dropped!", "See what's new"],
 		icon: RegularUpdateIcon,
 		emoji: RegularUpdateEmoji,
 	},
 	major: {
 		longTitle: "Major update",
 		shortTitle: "Major",
+		description: "A major update with big features and many more changes!",
+		flavorText: ["just launched, with some big changes!", "See what's new"],
 		icon: MajorUpdateIcon,
 		emoji: MajorUpdateEmoji,
 	},

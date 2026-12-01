@@ -30,7 +30,7 @@ export default function Link({ external, noIcon, children, ...props }: Props) {
 	}
 
 	return (
-		<a {...props}>
+		<a tabindex={props.href ? 0 : -1} {...props}>
 			{children}
 			{external && !noIcon && (
 				<>

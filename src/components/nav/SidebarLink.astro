@@ -13,15 +13,16 @@ import { isOnPage } from "../../scripts/utils";
 
 interface Props extends HTMLAttributes<"a"> {
 	aliases?: string[];
+	disabled?: boolean;
 }
 
-const { href, aliases = [], class: className, ...props } = Astro.props;
+const { href, aliases = [], class: className, disabled, ...props } = Astro.props;
 const isActive = isOnPage(Astro.url, href, ...aliases);
 ---
 
 <a
 	href={href ?? "javascript:;"}
-	tabindex="0"
+	tabindex={disabled ? -1 : 0}
 	data-hide-sidebar
 	class:list={[className, { active: isActive }]}
 	{...props}

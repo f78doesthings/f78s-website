@@ -17,7 +17,7 @@ const { ...cid } = Astro.props;
 ---
 
 <h1 class="site-logo" {...cid}>
-	<a href="/" {...cid}>
+	<a href="/" tabindex="0" {...cid}>
 		<BaseImage src={avatar} alt="f78's avatar" width={40} height={40} priority {...cid} />
 		<span class="title">
 			<span>f</span>

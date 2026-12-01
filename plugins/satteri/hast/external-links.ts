@@ -17,7 +17,13 @@ export function satteriHastExternalLinks() {
 			filter: ["a"],
 			visit(node, ctx) {
 				const href = node.properties.href;
-				if (typeof href !== "string" || !href.startsWith("http")) {
+				if (typeof href !== "string" || href === "") {
+					ctx.setProperty(node, "tabindex", "-1");
+					return;
+				}
+
+				ctx.setProperty(node, "tabindex", "0");
+				if (!href.startsWith("http")) {
 					return;
 				}
 

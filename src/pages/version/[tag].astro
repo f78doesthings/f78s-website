@@ -16,6 +16,7 @@ import PrevStableIcon from "~icons/fluent/chevron-left-24-regular";
 import NextStableIcon from "~icons/fluent/chevron-right-24-regular";
 
 import ChangelogEntry from "../../components/changelogs/ChangelogEntry.astro";
+import Link from "../../components/nav/Link";
 import Alert from "../../components/ui/Alert.astro";
 import FormattedDate from "../../components/utils/FormattedDate.astro";
 import { PRERELEASE_TYPES, UPDATE_SIZES } from "../../consts";
@@ -68,9 +69,9 @@ if (headings) {
 
 <Page title={`Changelog for v${version}`} description={message} headings={headings}>
 	<nav>
-		<a href={`/version#version-list_${version}`}>
+		<Link href={`/version#version-list_${version}`}>
 			<BackIcon /> Back to version list
-		</a>
+		</Link>
 	</nav>
 
 	<h1>
@@ -141,34 +142,40 @@ if (headings) {
 
 	<nav>
 		{prevStable && (
-			<a href={`/version/${prevStable}`} class="prev-stable">
+			<Link
+				href={`/version/${prevStable}`}
+				class="prev-stable"
+				title="Go to previous stable version"
+			>
 				<PrevStableIcon /> {prevStable}
-			</a>
+			</Link>
+		)}
+		{nextStable && (
+			<Link href={`/version/${nextStable}`} class="next-stable" title="Go to next stable version">
+				{nextStable} <NextStableIcon />
+			</Link>
 		)}
 		{prevPrerelease && (
-			<a
+			<Link
 				href={`/version/${prevPrerelease}`}
 				data-preference-dependencies={'[["showPrerelease",[true]]]'}
 				data-ignore-preference-availability
 				class="prev-prerelease"
+				title="Go to previous pre-release version"
 			>
 				<PrevPrereleaseIcon /> {prevPrerelease}
-			</a>
+			</Link>
 		)}
 		{nextPrerelease && (
-			<a
+			<Link
 				href={`/version/${nextPrerelease}`}
 				data-preference-dependencies={'[["showPrerelease",[true]]]'}
 				data-ignore-preference-availability
 				class="next-prerelease"
+				title="Go to next pre-release version"
 			>
 				{nextPrerelease} <NextPrereleaseIcon />
-			</a>
-		)}
-		{nextStable && (
-			<a href={`/version/${nextStable}`} class="next-stable">
-				{nextStable} <NextStableIcon />
-			</a>
+			</Link>
 		)}
 	</nav>
 </Page>

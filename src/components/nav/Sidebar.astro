@@ -23,7 +23,7 @@ const { id, right = false, class: className, ...props } = Astro.props;
 // BUG: resizing the window past a breakpoint causes some styling flashes
 ---
 
-<aside class:list={["sidebar", className, { right }]} id={id} {...props}>
+<aside class:list={["sidebar", className, { right }]} id={id} {...props} tabindex="-1">
 	<button title="Close" aria-label="Close navigation menu" data-hide-sidebar={id}>
 		<CloseButton />
 	</button>
@@ -50,7 +50,7 @@ const { id, right = false, class: className, ...props } = Astro.props;
 				(value) => Array.isArray(value) && value.every((item) => typeof item === "string"),
 			) ?? [];
 
-		const sidebars = doc.querySelectorAll(".sidebar");
+		const sidebars = doc.querySelectorAll<HTMLElement>(".sidebar");
 		for (const sidebar of sidebars) {
 			const toggleSidebar = (force?: boolean) => {
 				const open = sidebar.classList.toggle("open", force);
@@ -64,6 +64,7 @@ const { id, right = false, class: className, ...props } = Astro.props;
 
 				let changed = false;
 				if (open) {
+					sidebar.focus({ preventScroll: true });
 					if (!activeSidebars.includes(sidebar.id)) {
 						activeSidebars.push(sidebar.id);
 						changed = true;
@@ -80,18 +81,24 @@ const { id, right = false, class: className, ...props } = Astro.props;
 
 			const openButtons = doc.querySelectorAll(`[data-show-sidebar="${sidebar.id}"]`);
 			for (const openButton of openButtons) {
-				openButton.addEventListener("click", () => toggleSidebar());
+				openButton.addEventListener("click", (ev) => {
+					ev.preventDefault();
+					toggleSidebar();
+				});
 			}
 
 			const closeButtons = doc.querySelectorAll(`[data-hide-sidebar="${sidebar.id}"]`);
 			for (const closeButton of closeButtons) {
-				closeButton.addEventListener("click", () => toggleSidebar(false));
+				closeButton.addEventListener("click", (ev) => {
+					ev.preventDefault();
+					toggleSidebar(false);
+				});
 			}
 
 			const links = sidebar.querySelectorAll("[data-hide-sidebar]");
 			for (const link of links) {
 				link.addEventListener("click", () => {
-					if (window.innerWidth < 960) {
+					if (isMobile) {
 						toggleSidebar(false);
 					}
 				});
@@ -140,6 +147,10 @@ const { id, right = false, class: className, ...props } = Astro.props;
 			left $anim-sidebar,
 			right $anim-sidebar,
 			visibility $anim-sidebar-time allow-discrete;
+
+		&:focus-visible {
+			outline: none;
+		}
 
 		> nav {
 			--shadow-direction: right;

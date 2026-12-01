@@ -29,13 +29,17 @@ import TableOfContents, { type Props as TableOfContentsProps } from "./TableOfCo
 type Props = Partial<TableOfContentsProps>;
 
 const { headings, ...props } = Astro.props;
-
-// TODO: add Skip Navigation button (although keyboard navigation is kind of screwed anyway)
 ---
 
 <header>
 	<nav>
+		<div class="skip-navigation">
+			<a href="#main" tabindex="0">
+				Skip to main content
+			</a>
+		</div>
 		<SidebarLink
+			href="#navigation-menu"
 			title="Open navigation menu"
 			aria-label="Open navigation menu"
 			data-show-sidebar="navigation-menu"
@@ -45,6 +49,7 @@ const { headings, ...props } = Astro.props;
 		<SiteLogo />
 		{headings && (
 			<SidebarLink
+				href="#headings-menu"
 				title="Open table of contents"
 				aria-label="Open table of contents"
 				data-show-sidebar="headings-menu"
@@ -67,17 +72,17 @@ const { headings, ...props } = Astro.props;
 	<h2>My hobbies</h2>
 	<div class="future-topics">
 		<div class="placeholder">
-			<SidebarLink href="/hobbies/gaming">
+			<SidebarLink href="/hobbies/gaming" disabled>
 				<GamesIcon /> Gaming
 			</SidebarLink>
-			<SidebarLink href="/hobbies/music">
+			<SidebarLink href="/hobbies/music" disabled>
 				<MusicIcon /> Music
 			</SidebarLink>
-			<SidebarLink href="/hobbies/programming">
+			<SidebarLink href="/hobbies/programming" disabled>
 				<CodeIcon /> Programming
 			</SidebarLink>
 		</div>
-		<div class="coming-soon">Coming soon...</div>
+		<div class="coming-soon">Coming soon(ish)...</div>
 	</div>
 
 	<div class="separator"></div>
@@ -102,6 +107,17 @@ const { headings, ...props } = Astro.props;
 		<TableOfContents headings={headings} {...props} />
 	</Sidebar>
 )}
+
+<script>
+	const skipButtons = document.querySelectorAll<HTMLButtonElement>(".skip-navigation > a");
+	const main = document.querySelector("main");
+	for (const button of skipButtons) {
+		button.addEventListener("click", (ev) => {
+			ev.preventDefault();
+			main?.focus();
+		});
+	}
+</script>
 
 <style lang="scss">
 	@use "../../styles/colors" as *;
@@ -163,6 +179,34 @@ const { headings, ...props } = Astro.props;
 
 		.site-logo {
 			margin-right: auto;
+		}
+
+		.skip-navigation {
+			position: relative;
+
+			> a {
+				position: absolute;
+				top: 50%;
+				left: 0;
+				transform: translateY(-50%);
+				width: max-content;
+				padding-block: size(6);
+				border-radius: $radius-full;
+
+				background: var(--color-page);
+				z-index: 1;
+
+				&:not(:focus-visible) {
+					opacity: 0;
+					pointer-events: none;
+				}
+
+				&:focus-visible {
+					border: size(2) solid $red-500;
+					outline: size(2) solid var(--color-page);
+					outline-offset: 0;
+				}
+			}
 		}
 
 		[data-icon] {
