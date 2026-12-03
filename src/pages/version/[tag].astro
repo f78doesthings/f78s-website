@@ -17,7 +17,7 @@ import NextStableIcon from "~icons/fluent/chevron-right-24-regular";
 
 import ChangelogEntry from "../../components/changelogs/ChangelogEntry.astro";
 import Link from "../../components/nav/Link";
-import Alert from "../../components/ui/Alert.astro";
+import { Alert } from "../../components/ui/Alert.tsx";
 import FormattedDate from "../../components/utils/FormattedDate.astro";
 import { PRERELEASE_TYPES, UPDATE_SIZES } from "../../consts";
 import Page from "../../layouts/Page.astro";
@@ -190,6 +190,8 @@ if (headings) {
 		font-weight: 400;
 		display: inline-block;
 		line-height: 1.15;
+
+		@include gradient-text(var(--gradient-dim));
 	}
 
 	.details {

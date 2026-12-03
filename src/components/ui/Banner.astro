@@ -63,14 +63,14 @@ const { id } = Astro.props;
 					}
 
 					button.addEventListener(
-					"click",
-					() => {
-						banner.classList.remove("visible");
-						dismissedBanners.push(id);
-						localStorage.setItem(DISMISSED_BANNERS_KEY, JSON.stringify(dismissedBanners));
-					},
-					{ once: true },
-				);
+						"click",
+						() => {
+							banner.classList.remove("visible");
+							dismissedBanners.push(id);
+							localStorage.setItem(DISMISSED_BANNERS_KEY, JSON.stringify(dismissedBanners));
+						},
+						{ once: true },
+					);
 				}
 			}
 		}
@@ -91,7 +91,7 @@ const { id } = Astro.props;
 	@use "sass:color";
 
 	[data-banner] {
-		$banner-alpha: 88%;
+		$banner-alpha: 85%;
 
 		position: sticky;
 		top: $header-height;

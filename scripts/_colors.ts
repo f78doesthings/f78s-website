@@ -6,8 +6,11 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import type { AlertType } from "../src/components/ui/Alert";
+import type { PrereleaseType, UpdateSize } from "../src/types";
+
 /** Sourced from: https://tailwindcss.com/docs/colors */
-export const colorSets: Record<string, ColorSet> = {
+export const colorSets = {
 	red: {
 		50: "oklch(97.1% 0.013 17.38)",
 		100: "oklch(93.6% 0.032 17.717)",
@@ -346,18 +349,43 @@ export const colorSets: Record<string, ColorSet> = {
 		900: "oklch(21.4% 0.009 43.1)",
 		950: "oklch(14.7% 0.004 49.3)",
 	},
+} satisfies Record<string, ColorSet>;
+
+export const colorAliases = {
+	alert: {
+		note: "blue",
+		tip: "green",
+		important: "purple",
+		warning: "yellow",
+		caution: "red",
+	} satisfies Record<AlertType, ColorName>,
+	prerelease: {
+		dev: "rose",
+		alpha: "fuchsia",
+		beta: "indigo",
+		rc: "blue",
+	} satisfies Record<PrereleaseType, ColorName>,
+	"update-size": {
+		hotfix: "slate",
+		minor: "red",
+		regular: "yellow",
+		major: "green",
+	} satisfies Record<UpdateSize, ColorName>,
 };
 
+// Types
+type ColorName = keyof typeof colorSets;
+export type OklchString = `oklch(${string}% ${string} ${string})`;
 interface ColorSet {
-	50: string;
-	100: string;
-	200: string;
-	300: string;
-	400: string;
-	500: string;
-	600: string;
-	700: string;
-	800: string;
-	900: string;
-	950: string;
+	50: OklchString;
+	100: OklchString;
+	200: OklchString;
+	300: OklchString;
+	400: OklchString;
+	500: OklchString;
+	600: OklchString;
+	700: OklchString;
+	800: OklchString;
+	900: OklchString;
+	950: OklchString;
 }

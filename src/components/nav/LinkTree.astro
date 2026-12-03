@@ -75,13 +75,7 @@ allLinks.sort((a, b) => a.order - b.order);
 		border-top: 1px solid var(--color-border);
 
 		@media not (prefers-contrast: more) {
-			border-image: linear-gradient(
-					90deg,
-					transparent -50%,
-					var(--color-border) 50%,
-					transparent 150%
-				)
-				1;
+			border-image: var(--gradient-border) 1;
 		}
 	}
 
@@ -158,7 +152,6 @@ allLinks.sort((a, b) => a.order - b.order);
 	}
 
 	[data-icon] {
-		grid-area: icon;
 		font-size: size(32);
 		flex-shrink: 0;
 	}
@@ -169,21 +162,18 @@ allLinks.sort((a, b) => a.order - b.order);
 	}
 
 	.title {
-		grid-area: title;
 		margin: 0;
 		font-weight: heading-weight(4);
 		font-size: size(18);
 	}
 
 	.tags {
-		grid-area: tags;
 		display: flex;
 		gap: size(8);
 		flex-wrap: wrap;
 	}
 
 	.description {
-		grid-area: description;
 		margin: 0;
 		font-size: size(14);
 		color: var(--color-dim);

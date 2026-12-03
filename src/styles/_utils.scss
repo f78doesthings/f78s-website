@@ -194,6 +194,19 @@ $anim-back: 275ms $ease-out-back;
 	}
 }
 
+@mixin gradient-text($gradient-dark, $gradient-light: $gradient-dark) {
+	@media not (prefers-contrast: more) {
+		background: $gradient-dark text;
+		-webkit-text-fill-color: transparent;
+
+		@if $gradient-light != $gradient-dark {
+			@include preferences("light") {
+				background-image: $gradient-light;
+			}
+		}
+	}
+}
+
 @mixin btn-transparent($dark-only: false) {
 	:where(&) {
 		position: relative;
@@ -288,6 +301,10 @@ $anim-back: 275ms $ease-out-back;
 }
 
 @mixin neon {
+	:where(&) {
+		position: relative;
+	}
+
 	&::before {
 		position: absolute;
 		inset: 0;
@@ -296,6 +313,7 @@ $anim-back: 275ms $ease-out-back;
 		border-radius: inherit;
 		filter: blur(size(3));
 		opacity: 0.65;
+		z-index: -1;
 
 		@include preferences("fx") {
 			content: "";

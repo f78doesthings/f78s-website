@@ -15,8 +15,11 @@
 	&.overlay {
 		#{$direction}: 0;
 		padding-#{if(sass($direction == top): bottom; else: top)}: $margin;
-		text-shadow: 0 size(1) size(6) rgb(0 0 0 / 75%);
 		color: white;
+
+		> * {
+			filter: drop-shadow(0 size(1) size(6) rgb(0 0 0 / 75%));
+		}
 
 		&::before {
 			background: linear-gradient(

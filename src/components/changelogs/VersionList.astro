@@ -132,10 +132,12 @@ const firstStable = versions.find((v) => !v.prerelease);
 			// Add shadows to improve legibility
 			--shadow-color: hsl(0deg 0% 0% / 70%);
 			$shadow: 0 #{size(1)} #{size(4)};
-			text-shadow: $shadow var(--shadow-color);
+
+			> * > * {
+				filter: drop-shadow($shadow var(--shadow-color));
+			}
 
 			[data-icon] {
-				filter: drop-shadow($shadow var(--shadow-color));
 				font-size: size(20);
 			}
 
@@ -212,6 +214,8 @@ const firstStable = versions.find((v) => !v.prerelease);
 				> small {
 					color: var(--color-dim);
 					font-weight: 400;
+
+					@include gradient-text(var(--gradient-dim));
 				}
 			}
 

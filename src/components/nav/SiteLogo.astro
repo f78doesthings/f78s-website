@@ -33,34 +33,11 @@ const { ...cid } = Astro.props;
 	@use "../../styles/colors" as *;
 	@use "../../styles/utils" as *;
 
-	@mixin letter(
-		$index,
-		$rotation: 0,
-		$pad: 0,
-		$dark-start: $taupe-50,
-		$dark-end: $taupe-150,
-		$light-start: $zinc-850,
-		$light-end: $zinc-950
-	) {
+	@mixin letter($index, $rotation: 0, $pad: 0) {
 		> :nth-child(#{$index}) {
-			color: $dark-start;
-
-			@include preferences("light") {
-				color: $light-start;
-			}
-
-			@include preferences("fx") {
-				background-image: linear-gradient($dark-start, $dark-end);
-
-				margin-left: $pad;
-				rotate: $rotation;
-				@content;
-			}
-
-			@include preferences("fx", "light") {
-				color: transparent;
-				background-image: linear-gradient($light-start, $light-end);
-			}
+			margin-left: $pad;
+			rotate: $rotation;
+			@content;
 		}
 	}
 
@@ -88,18 +65,31 @@ const { ...cid } = Astro.props;
 	.title {
 		line-height: 1;
 
-		@include preferences("fx") {
-			> * {
-				display: inline-block;
-				background-clip: text;
-				-webkit-text-fill-color: transparent;
-			}
+		> * {
+			display: inline-block;
+
+			@include gradient-text(var(--gradient-heading));
 		}
 
 		@include letter(1, -5deg);
-		@include letter(2, 1deg);
+		@include letter(2, 2deg);
 		@include letter(3, -1deg);
-		@include letter(4, 6deg, 2px, $red-500, $red-625, $red-600, $red-725);
+
+		@include letter(4, 6deg, 2px) {
+			color: $red-500;
+
+			@media not (prefers-contrast: more) {
+				background-image: linear-gradient($red-500, $red-650);
+			}
+
+			@include preferences("light") {
+				color: $red-700;
+
+				@media not (prefers-contrast: more) {
+					background-image: linear-gradient($red-600, $red-750);
+				}
+			}
+		}
 	}
 
 	.dev-badge {

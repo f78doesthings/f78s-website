@@ -70,7 +70,7 @@ export function MediaComparer({ sources }: Props) {
 	} satisfies MediaHTMLAttributes;
 
 	return (
-		<div class="details-style">
+		<div class="bordered-section">
 			<label class={styles["picker"]}>
 				<strong>Choose a file to compare:</strong>{" "}
 				<select value={selected} onInput={(ev) => setSelected(ev.currentTarget.value)}>

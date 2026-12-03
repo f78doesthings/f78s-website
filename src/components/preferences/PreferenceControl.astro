@@ -293,15 +293,12 @@ const hasDependencies = !alwaysShow && preference.dependencies.size > 0;
 			border: none;
 		}
 
+		// :has() is Baseline Widely available now!
 		&:has(+ label:not([hidden])) {
 			border-bottom: 1px solid var(--color-border);
-		}
 
-		// Fallback for older browsers, since :has is not quite Baseline Widely available yet.
-		// This can produce an incorrect border when it's followed by a hidden preference, but it doesn't really matter.
-		@supports not selector(:has(+ label:not([hidden]))) {
-			&:not(:last-child) {
-				border-bottom: 1px solid var(--color-border);
+			@media not (prefers-contrast: more) {
+				border-image: var(--gradient-border) 1;
 			}
 		}
 	}

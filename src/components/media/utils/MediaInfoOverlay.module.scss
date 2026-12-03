@@ -33,6 +33,8 @@
 			color: color-mix(in srgb, currentcolor, transparent 40%);
 			font-size: size(18);
 			font-weight: 400;
+
+			@include gradient-text(var(--gradient-dim));
 		}
 
 		.badge {

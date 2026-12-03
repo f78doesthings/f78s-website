@@ -6,7 +6,9 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-@use "../../styles/utils" as *;
+@use "../../styles/utils" as * with (
+	$global: true
+);
 @use "../../styles/colors" as *;
 @use "sass:color";
 
@@ -29,6 +31,8 @@
 	font-size: size(16);
 	font-weight: 400;
 	user-select: none;
+
+	@include neon;
 
 	[data-icon] {
 		font-size: size(20);

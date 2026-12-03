@@ -111,13 +111,7 @@ const scopeTexts: Record<string, string | undefined> = {
 		border-bottom: 1px solid var(--color-border);
 
 		@media not (prefers-contrast: more) {
-			border-image: linear-gradient(
-					90deg,
-					transparent -50%,
-					var(--color-border) 50%,
-					transparent 150%
-				)
-				1;
+			border-image: var(--gradient-border) 1;
 		}
 
 		&:last-of-type {
@@ -165,8 +159,9 @@ const scopeTexts: Record<string, string | undefined> = {
 			}
 
 			> :global(.scope) {
-				color: var(--color-dim);
 				font-style: normal;
+
+				@include gradient-text(var(--gradient-dim));
 			}
 
 			> :global(.sub-scope) {

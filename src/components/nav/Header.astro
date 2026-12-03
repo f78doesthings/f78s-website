@@ -153,14 +153,14 @@ const { headings, ...props } = Astro.props;
 					width: 100%;
 					height: calc($header-height + size(16));
 					background: linear-gradient(var(--color-page), transparent);
-					backdrop-filter: contrast(88%) brightness(33%) blur(size(8));
+					backdrop-filter: contrast(90%) brightness(37%) blur(size(8));
 					mask: linear-gradient(black, hsl(0deg 0% 0% / 99.2%) $header-height, transparent);
 				}
 			}
 
 			@include preferences("fx", "light") {
 				&::before {
-					backdrop-filter: contrast(30%) brightness(160%) blur(size(8));
+					backdrop-filter: contrast(35%) brightness(150%) blur(size(8));
 				}
 			}
 		}

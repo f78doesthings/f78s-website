@@ -1,0 +1,122 @@
+/*
+ * Copyright (c) 2026 f78.
+ * 
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+@use "../../styles/colors" as *;
+@use "../../styles/utils" as * with (
+	$global: true
+);
+@use "sass:map";
+@use "sass:color";
+
+@mixin alert($color-map) {
+	--alert-text: #{map.get($color-map, 50)};
+	--alert-label-color: #{map.get($color-map, 375)};
+	--alert-label: linear-gradient(#{map.get($color-map, 325)}, #{map.get($color-map, 400)});
+	--alert-border: linear-gradient(#{map.get($color-map, 500)}, #{map.get($color-map, 600)});
+	--alert-background: linear-gradient(
+		#{color.mix(map.get($color-map, 962.5), map.get($color-map, 950), 60%, oklch)},
+		#{color.mix(map.get($color-map, 975), map.get($color-map, 962.5), 40%, oklch)}
+	);
+
+	@include preferences("light") {
+		--alert-text: #{map.get($color-map, 950)};
+		--alert-label-color: #{map.get($color-map, 725)};
+		--alert-label: linear-gradient(#{map.get($color-map, 700)}, #{map.get($color-map, 775)});
+		--alert-border: linear-gradient(#{map.get($color-map, 500)}, #{map.get($color-map, 600)});
+		--alert-background: linear-gradient(#{map.get($color-map, 50)}, #{map.get($color-map, 87.5)});
+	}
+}
+
+.alert {
+	position: relative;
+	border-color: transparent;
+	background-image: var(--alert-background), var(--alert-border);
+	background-origin: border-box;
+	background-clip: padding-box, border-box;
+	color: var(--alert-text);
+
+	@media (prefers-contrast: more) {
+		border-color: var(--alert-label-color);
+	}
+
+	@include preferences("fx") {
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0 0 0 size(-3);
+
+			background: inherit;
+			background-image: linear-gradient(black, black), var(--alert-border);
+			border: inherit;
+			border-radius: inherit;
+
+			opacity: 0.6;
+			filter: blur(size(3));
+			mix-blend-mode: screen;
+			pointer-events: none;
+		}
+	}
+
+	@include preferences("fx", "light") {
+		&::after {
+			background-image: linear-gradient(white, white), var(--alert-border);
+			opacity: 0.4;
+			mix-blend-mode: darken;
+		}
+	}
+
+	.alert-type {
+		display: flex;
+		align-items: center;
+		gap: size(6);
+		margin-bottom: size(8);
+
+		font-size: size(17);
+		font-family: var(--font-heading), sans-serif;
+		background: var(--alert-label) text;
+
+		@media not (prefers-contrast: more) {
+			color: var(--alert-label-color);
+			-webkit-text-fill-color: transparent;
+		}
+
+		[data-icon] {
+			font-size: size(24);
+		}
+
+		+ :global(*) {
+			margin-top: 0;
+		}
+	}
+
+	small,
+	.text-dim {
+		color: color-mix(in srgb, var(--alert-text), transparent 25%);
+
+		@media (prefers-contrast: more) {
+			color: color-mix(in srgb, var(--alert-text), transparent 12%);
+		}
+	}
+
+	small small,
+	.text-dimmer {
+		color: color-mix(in srgb, var(--alert-text), transparent 45%);
+
+		@media (prefers-contrast: more) {
+			color: color-mix(in srgb, var(--alert-text), transparent 22%);
+		}
+	}
+
+	@each $group in ($colors-alert, $colors-prerelease) {
+		@each $name, $color-map in $group {
+			&.alert-#{$name} {
+				@include alert($color-map);
+			}
+		}
+	}
+}
