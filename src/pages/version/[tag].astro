@@ -14,6 +14,7 @@ import PrevPrereleaseIcon from "~icons/fluent/chevron-circle-left-24-regular";
 import NextPrereleaseIcon from "~icons/fluent/chevron-circle-right-24-regular";
 import PrevStableIcon from "~icons/fluent/chevron-left-24-regular";
 import NextStableIcon from "~icons/fluent/chevron-right-24-regular";
+import ReadingTimeIcon from "~icons/fluent/clock-20-regular";
 
 import ChangelogEntry from "../../components/changelogs/ChangelogEntry.astro";
 import Link from "../../components/nav/Link";
@@ -59,15 +60,27 @@ const olderCommits =
 const changelogs = await getChangelogs(version);
 const updateSize = changelogs?.data.size && UPDATE_SIZES[changelogs.data.size];
 const UpdateSizeIcon = updateSize?.icon ?? (() => {});
-const { Content, headings } = changelogs?.body ? await render(changelogs) : {};
+const {
+	Content,
+	headings,
+	remarkPluginFrontmatter: { minutesRead } = {},
+} = changelogs?.body ? await render(changelogs) : {};
 
 if (headings) {
-	headings.unshift({ depth: 2, slug: "release-notes", text: "Release notes" });
+	headings.unshift(
+		{ depth: 1, slug: "top", text: "(Top)" },
+		{ depth: 2, slug: "release-notes", text: "Release notes" },
+	);
 	headings.push({ depth: 2, slug: "commits", text: "Commits" });
 }
 ---
 
-<Page title={`Changelog for v${version}`} description={message} headings={headings}>
+<Page
+	title={`Release notes for v${version}`}
+	discussionId={`Discuss version ${version} of the website`}
+	description={message}
+	headings={headings}
+>
 	<nav>
 		<Link href={`/version#version-list_${version}`}>
 			<BackIcon /> Back to version list
@@ -92,7 +105,7 @@ if (headings) {
 		{updateSize && (
 			<>
 				<li class="separator">&bullet;</li>
-				<li>
+				<li class={`update-size-${changelogs.data.size}`} title={updateSize.description}>
 					<UpdateSizeIcon /> {updateSize.longTitle}
 				</li>
 			</>
@@ -101,8 +114,12 @@ if (headings) {
 
 	{prerelease && <Alert type={prerelease}>{PRERELEASE_TYPES[prerelease].description}</Alert>}
 	{Content ? (
-		<section id="release-notes">
-			<h2>Release notes</h2>
+		<section>
+			<h2 id="release-notes">Release notes</h2>
+			<p class="reading-time">
+				<ReadingTimeIcon />{" "}
+				{minutesRead !== undefined ? `${minutesRead} minute read` : "Read time unavailable"}
+			</p>
 			<Content />
 		</section>
 	) : (
@@ -113,14 +130,17 @@ if (headings) {
 		<h2 id="commits">Commits</h2>
 		{commits && commits.length > 0 ? (
 			<details open={Content === undefined}>
-				<summary>View commit history</summary>
+				<summary>
+					View {commits.length} commit{commits.length !== 1 && "s"}
+				</summary>
 				{commits.map((commit) => (
 					<ChangelogEntry commit={commit} />
 				))}
 				{olderCommits && olderCommits.length > 0 && (
 					<details>
 						<summary>
-							View older commits <span class="older-since">(since {prevStable})</span>
+							View {olderCommits.length} older commit{olderCommits.length !== 1 && "s"}{" "}
+							<span class="older-since">(since {prevStable})</span>
 						</summary>
 						{olderCommits.map((commit) => (
 							<ChangelogEntry commit={commit} />
@@ -183,6 +203,7 @@ if (headings) {
 <style lang="scss">
 	@use "../../styles/utils" as *;
 	@use "../../styles/colors" as *;
+	@use "sass:map";
 
 	h1 > small {
 		color: var(--color-dim);
@@ -192,6 +213,10 @@ if (headings) {
 		line-height: 1.15;
 
 		@include gradient-text(var(--gradient-dim));
+	}
+
+	.reading-time {
+		color: var(--color-dim);
 	}
 
 	.details {
@@ -215,11 +240,13 @@ if (headings) {
 			color: var(--color-dimmer);
 		}
 
-		.prerelease {
-			color: $amber-300;
+		@each $name, $color-map in $colors-update-size {
+			.update-size-#{$name} {
+				color: map.get($color-map, 450);
 
-			@include preferences("light") {
-				color: $yellow-700;
+				@include preferences("light") {
+					color: map.get($color-map, 650);
+				}
 			}
 		}
 	}

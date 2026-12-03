@@ -102,7 +102,7 @@ export const PRERELEASE_TYPES: Record<PrereleaseType, PrereleaseInfo> = {
 		longTitle: "Beta version",
 		shortTitle: "Beta",
 		description:
-			"Most features have been determined at this point, but they may still be expanded upon.",
+			"Most features have been determined at this point, but they may still be tinkered with.",
 		icon: BetaIcon,
 	},
 	rc: {
@@ -145,7 +145,7 @@ export const UPDATE_SIZES: Record<UpdateSize, UpdateSizeInfo> = {
 	major: {
 		longTitle: "Major update",
 		shortTitle: "Major",
-		description: "A major update with big features and many more changes!",
+		description: "A significant update with big features and many more changes!",
 		flavorText: ["just launched, with some big changes!", "See what's new"],
 		icon: MajorUpdateIcon,
 		emoji: MajorUpdateEmoji,

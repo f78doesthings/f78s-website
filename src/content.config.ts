@@ -226,11 +226,34 @@ const versions = defineCollection({
 		}
 
 		if (result.every((v) => v.id !== SITE_VERSION)) {
+			const prerelease = getPrereleaseType(SITE_VERSION);
+			const prevStableIndex = tags.findLastIndex((version) => !getPrereleaseType(version));
+			const prevStable = stripTagAnnotation(tags[prevStableIndex]);
+
+			const prevPrereleaseIndex = tags.findLastIndex((version) => getPrereleaseType(version));
+			const prevPrerelease = stripTagAnnotation(tags[prevPrereleaseIndex]);
+
+			const commits = await git.log({
+				...baseLogOptions,
+				from: prevStable ?? firstCommit,
+				to: "HEAD",
+			});
+			const devCommits = prerelease
+				? await git.log({
+						...baseLogOptions,
+						from:
+							(prevPrereleaseIndex > prevStableIndex ? prevPrerelease : prevStable) ?? firstCommit,
+						to: "HEAD",
+					})
+				: undefined;
+
 			result.push({
 				id: SITE_VERSION,
-				prerelease: getPrereleaseType(SITE_VERSION),
-				prevStable: result.findLast((v) => !v.prerelease)?.id,
-				prevPrerelease: result.findLast((v) => v.prerelease)?.id,
+				prerelease,
+				prevStable: stripTagPrefix(prevStable),
+				prevPrerelease: stripTagPrefix(prevPrerelease),
+				stableCommits: commits.all.map(jsonifyCommit),
+				prereleaseCommits: devCommits?.all.map(jsonifyCommit),
 			});
 		}
 

@@ -58,7 +58,7 @@ const firstStable = versions.find((v) => !v.prerelease);
 						</h3>
 						<ul class="details">
 							{updateSize && (
-								<li class="update-size">
+								<li class="update-size" title={UPDATE_SIZES[updateSize].description}>
 									<SizeIcon /> {UPDATE_SIZES[updateSize][v.prerelease ? "shortTitle" : "longTitle"]}
 								</li>
 							)}
@@ -122,7 +122,7 @@ const firstStable = versions.find((v) => !v.prerelease);
 		padding: 0;
 
 		> li {
-			--update-background: var(--color-component);
+			--update-background: transparent;
 			--prerelease-background: transparent;
 			list-style: none;
 			margin: 0 size(-6);
@@ -309,8 +309,8 @@ const firstStable = versions.find((v) => !v.prerelease);
 				font-size: size(14, true);
 				color: var(--color-dim);
 
-				margin-top: calc($padding / 2);
-				padding-top: calc($padding / 2);
+				margin-top: calc($padding * 0.6);
+				padding-top: calc($padding * 0.6);
 				border-top: 1px solid var(--border);
 
 				@media not (prefers-contrast: more) {

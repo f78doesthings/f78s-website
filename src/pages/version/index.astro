@@ -29,9 +29,10 @@ import PreferenceControl from "../../components/preferences/PreferenceControl.as
 import FormattedDate from "../../components/utils/FormattedDate.astro";
 import Page from "../../layouts/Page.astro";
 import { joinURL } from "../../scripts/utils";
-import { getVersions } from "../../server-utils";
+import { getChangelogs, getVersions } from "../../server-utils";
 
 const versions = await getVersions();
+const changelogs = await getChangelogs(SITE_VERSION);
 ---
 
 <Page title={"Version information"}>
@@ -43,8 +44,11 @@ const versions = await getVersions();
 			<span class="title">Version</span>
 			<span>
 				<b>{SITE_VERSION}</b>
-				<span class="text-dim"> &bullet; </span>
-				<Link href={`/version/${SITE_VERSION}`}>Release notes</Link>
+				{changelogs?.data.title && (
+					<small> &OpenCurlyDoubleQuote;{changelogs.data.title}&CloseCurlyDoubleQuote;</small>
+				)}
+				<span class="text-dimmer"> &bullet; </span>
+				<Link href={`/version/${SITE_VERSION}`}>See what's new</Link>
 			</span>
 		</div>
 		<FormattedDate date={new Date(GIT_COMMIT_DATE)} showTime>
@@ -86,13 +90,14 @@ const versions = await getVersions();
 
 	<h2>Available versions</h2>
 	<p>
-		Aside from the main website, there's also a development build, which is updated more frequently.
-		It often has features that aren't ready for production yet, so stability is not guaranteed.
+		Apart from the main website, there exists a development version, which is updated more
+		frequently. It often has features that aren't ready for production yet, so stability is not
+		guaranteed.
 	</p>
 	<p>
 		Note that it is possible for the development site to fall behind for a bit when a new stable
-		version releases. You can look at the version in the bottom left corner to see if this is the
-		case.
+		version releases. You can look at the version in the bottom left corner of the navigation menu
+		to see if this is the case.
 	</p>
 	<ul>
 		<li>
@@ -119,15 +124,16 @@ const versions = await getVersions();
 
 	<h2>Source code</h2>
 	<p>
-		The source code for this website is available on{" "}
+		The source code for this website is currently available on{" "}
 		<Link href={SITE_REPOSITORY} external>
 			<GithubIcon /> GitHub
 		</Link>
-		, under the <strong>{SITE_LICENSE}</strong> licence. That's also the place to report any{" "}
+		, under the <strong>{SITE_LICENSE}</strong> licence. It may be moved elsewhere in the future. If
+		you stumble upon any{" "}
 		<Link href={joinURL(SITE_REPOSITORY, "issues")} external>
 			<IssuesIcon width={16} height={16} /> issues
-		</Link>{" "}
-		you stumble upon.
+		</Link>
+		, that's also the place to report them.
 	</p>
 
 	<section id="version-list">

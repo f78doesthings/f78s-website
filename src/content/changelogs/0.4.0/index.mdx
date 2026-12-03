@@ -28,8 +28,23 @@ And if that's not enough, blog posts now feature a built-in **comment section**!
 displaying
 [GitHub discussions](https://github.com/f78doesthings/f78s-website/discussions/categories/page-comments)
 through [giscus](https://giscus.app). As such, you will need a **GitHub account** to comment on
-them. Both "gaze upon the stars" blog posts should have an example comment from me in there, as
-pictured below:
+them. Both "gaze upon the stars" blog posts are supposed to have an example comment from me in
+there, as pictured below. However...
+
+<Alert type="important" id="github-discussions-broke">
+
+For several months now <small>(I'm writing this in December 2026)</small>, there has been an issue
+that can cause old discussions to vanish, both from the website and from GitHub. **This is entirely
+GitHub's fault**, and I am unable to fix it properly. Please see
+[this giscus announcement](https://github.com/orgs/giscus/discussions/1733) for more information.
+
+Existing discussions may still show up on GitHub if you pass
+[an empty search query](https://github.com/f78doesthings/f78s-website/discussions?discussions_q=).
+Interacting with these discussions should then make them reappear. I will also do this occasionally.
+Commenting via the website in this state will cause giscus to erroneously create a new post, which
+I'll likely delete and repost in the old discussion.
+
+</Alert>
 
 <MainImage
 	src={import("./assets/images/comment-section.avif")}
