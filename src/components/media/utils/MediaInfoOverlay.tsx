@@ -27,7 +27,7 @@ export function MediaInfoOverlay({ src, class: className = "", ...props }: Props
 					{fileName}
 					<span class={styles["file-type"]}>.{extName}</span>
 				</span>
-				<Badge type="alpha" class={styles.badge} />
+				<Badge type="beta" class={styles.badge} />
 			</h2>
 			<LicenseNotice {...props} />
 		</div>

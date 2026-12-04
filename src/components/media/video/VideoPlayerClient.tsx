@@ -128,11 +128,12 @@ export function VideoPlayerClient({
 			bottom={
 				<MediaControls
 					media={mediaConnection}
-					download={props.license !== null ? src : undefined}
+					download={props.license !== "ARR" ? src : undefined}
 					mediaRoot={root}
 					enableTaps={enableTaps}
 					clickTarget={contentContainer}
 					mediaAnimation={mediaAnimation}
+					preservesPitch
 				/>
 			}
 		>

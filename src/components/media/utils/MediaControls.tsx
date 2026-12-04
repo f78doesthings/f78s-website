@@ -17,6 +17,7 @@ import RateIncreaseIcon from "~icons/fluent/fast-forward-24-regular";
 import EnterFullscreenIcon from "~icons/fluent/full-screen-maximize-24-regular";
 import ExitFullscreenIcon from "~icons/fluent/full-screen-minimize-24-regular";
 import PlaybackRateIcon from "~icons/fluent/gauge-24-regular";
+import PreservePitchIcon from "~icons/fluent/options-speaker-20-regular";
 import RateDecreaseIcon from "~icons/fluent/rewind-24-regular";
 import VolumeLowIcon from "~icons/fluent/speaker-1-24-regular";
 import VolumeHighIcon from "~icons/fluent/speaker-2-24-regular";
@@ -54,6 +55,14 @@ interface Props {
 
 	/** Used to play animations in response to keyboard shortcuts. */
 	mediaAnimation?: Signal<MediaShortcutAnimation>;
+
+	/**
+	 * Whether browsers should try to preserve audio pitch when changing the playback rate. This is
+	 * `false` by default, as opposed to the browser's default of `true`.
+	 *
+	 * @see {@linkcode HTMLMediaElement.preservesPitch}
+	 */
+	preservesPitch?: boolean;
 }
 
 /** Experimental universal controls for media elements. */
@@ -65,6 +74,7 @@ export function MediaControls({
 	enableTaps,
 	clickTarget,
 	mediaAnimation,
+	preservesPitch: defaultPitchPreservation = false,
 }: Props) {
 	const media = useComputed(() => {
 		const source = mediaContext?.value?.source;
@@ -81,6 +91,7 @@ export function MediaControls({
 	const [buffered, setBuffered] = useState(0);
 	const [time, setTime] = useState(0);
 	const [playbackRate, setPlaybackRate] = useState(media.value?.defaultPlaybackRate ?? 1);
+	const [preservesPitch, setPreservesPitch] = useState(defaultPitchPreservation);
 
 	const ref = useRef<HTMLDivElement>(null);
 	const prevScroll = useSignal(-1);
@@ -171,12 +182,13 @@ export function MediaControls({
 			media.value.currentTime += seconds;
 		}
 
-		if (mediaAnimation) {
+		var seekAmount = Math.abs(seconds);
+		if (mediaAnimation && seekAmount >= 1) {
 			mediaAnimation.value = {
 				icon: (
 					<>
 						{seconds > 0 ? <SeekForwardIcon /> : <SeekBackwardIcon />}
-						<span class={styles["seek-amount"]}>{Math.abs(seconds)}</span>
+						<span class={styles["seek-amount"]}>{Math.round(seekAmount)}</span>
 					</>
 				),
 				direction: seconds > 0 ? "right" : "left",
@@ -289,10 +301,14 @@ export function MediaControls({
 		on("loadstart", initialize);
 		initialize();
 
+		if (!media.value) {
+			return;
+		}
+		media.value.preservesPitch = preservesPitch;
+
 		// If the media is not loaded when we initialize, we force it to.
 		// This tends to happen after a page transition.
 		if (
-			media.value &&
 			media.value.getAttribute("src") &&
 			media.value.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
 		) {
@@ -318,10 +334,10 @@ export function MediaControls({
 				if (ev.shiftKey) {
 					switch (ev.code) {
 						// Playback speed
-						case "KeyM":
+						case "Comma":
 							adjustPlaybackRate(-0.25);
 							break;
-						case "Comma":
+						case "Period":
 							adjustPlaybackRate(0.25);
 							break;
 					}
@@ -344,7 +360,7 @@ export function MediaControls({
 							adjustVolume(-0.05);
 							break;
 
-						// Seeking
+						// Seek fixed amount
 						case "ArrowLeft":
 							seek(-5);
 							break;
@@ -358,6 +374,15 @@ export function MediaControls({
 							seek(10);
 							break;
 
+						// Nudge 1 frame (the website solely uses 60 FPS video)
+						case "Comma":
+							seek(-1 / 60);
+							break;
+						case "Period":
+							seek(1 / 60);
+							break;
+
+						// Jump to specific point
 						case "Numpad0":
 						case "Digit0":
 							jumpToPercent(0);
@@ -659,6 +684,20 @@ export function MediaControls({
 										media.value.playbackRate = newValue;
 										media.value.defaultPlaybackRate = newValue;
 										setPlaybackRate(newValue);
+									}
+								}}
+							/>
+						</label>
+						<label>
+							<PreservePitchIcon />
+							Preserve Pitch
+							<input
+								type="checkbox"
+								checked={preservesPitch}
+								onChange={() => {
+									if (media.value) {
+										media.value.preservesPitch = !preservesPitch;
+										setPreservesPitch((value) => !value);
 									}
 								}}
 							/>

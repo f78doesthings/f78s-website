@@ -7,10 +7,14 @@
  */
 
 import { LICENSES, SITE_AUTHOR } from "../../../consts.tsx";
+import { NullComponent } from "../../../scripts/utils/preact.ts";
 import type { CopyrightInfo, LicenseType } from "../../../types.ts";
 import Link from "../../nav/Link.tsx";
 
-const NullComponent = () => undefined;
+const MESSAGES: Record<LicenseType, string> = {
+	publicDomain: "Dedicated to the public domain under the ",
+	open: "Available under the ",
+};
 
 /** Displays a notice of a work's licence. */
 export default function LicenseNotice({
@@ -19,19 +23,22 @@ export default function LicenseNotice({
 	createdBy = SITE_AUTHOR,
 	source,
 }: CopyrightInfo) {
-	const { icons: Icons = NullComponent, title, type, url } = license ? LICENSES[license] : {};
+	const { icons: Icons = NullComponent, url, ...details } = license ? LICENSES[license] : {};
 
-	const MESSAGES: Record<LicenseType, string> = {
-		publicDomain: " Dedicated to the public domain under the ",
-		open: " Available under the ",
-	};
+	let copyrightString: string;
+	let message: string;
 
-	const copyrightString =
-		type === "publicDomain"
-			? `By ${createdBy}${createdIn ? `, ${createdIn}` : ""}.`
-			: `© ${createdIn ? ` ${createdIn}` : ""} ${createdBy}.`;
+	copyrightString =
+		"type" in details && details.type === "publicDomain"
+			? `By ${createdBy}${createdIn ? `, ${createdIn}` : ""}. `
+			: `© ${createdIn ? ` ${createdIn}` : ""} ${createdBy}. `;
 
-	const message = type ? MESSAGES[type] : " All rights reserved.";
+	message =
+		"type" in details
+			? MESSAGES[details.type]
+			: "message" in details
+				? details.message
+				: " The licence has not been defined; please refer to the original source.";
 
 	return (
 		<p class="license-notice">
@@ -44,14 +51,18 @@ export default function LicenseNotice({
 					copyrightString
 				)}
 				{message}
-				{title && url ? (
-					<Link href={url} external>
-						<Icons /> {title}
-					</Link>
-				) : (
-					title
+				{"title" in details && (
+					<>
+						{url ? (
+							<Link href={url} external>
+								<Icons /> {details.title}
+							</Link>
+						) : (
+							details.title
+						)}{" "}
+						licence.
+					</>
 				)}
-				{title && (!/licen[sc]e/i.test(title) ? " licence." : ".")}
 			</small>
 		</p>
 	);

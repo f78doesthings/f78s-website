@@ -152,7 +152,7 @@ export const UPDATE_SIZES: Record<UpdateSize, UpdateSizeInfo> = {
 	},
 };
 
-export const KNOWN_LICENSES = ["CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "CC0-1.0"] as const;
+export const KNOWN_LICENSES = ["CC-BY-4.0", "CC-BY-SA-4.0", "MIT", "CC0-1.0", "ARR"] as const;
 export const LICENSES: Record<KnownLicense, License> = {
 	"CC-BY-4.0": {
 		icons: () => (
@@ -192,5 +192,8 @@ export const LICENSES: Record<KnownLicense, License> = {
 		title: "CC0-1.0",
 		url: "https://creativecommons.org/publicdomain/zero/1.0/",
 		type: "publicDomain",
+	},
+	ARR: {
+		message: "All rights reserved.",
 	},
 };

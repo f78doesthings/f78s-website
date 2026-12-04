@@ -50,6 +50,17 @@ export function truncate(
 	});
 }
 
+const sizes = {
+	bytes: ["B", "kB", "MB", "GB", "TB", "PB"],
+	bitsPerSecond: ["bps", "kbps", "Mbps", "Gbps"],
+};
+export function formatSize(bytes: number, type: keyof typeof sizes = "bytes") {
+	const digits = Math.log10(Math.max(bytes, 1));
+	const i = Math.floor(digits / 3);
+	const size = bytes / 1000 ** i;
+	return `${truncate(size, 3 - (digits - i * 3)).padEnd(4)} ${sizes[type][i]}`;
+}
+
 /** Formats a duration in seconds. */
 export function formatDuration(duration: number, maxDuration = duration) {
 	const resolvedDuration = isFinite(duration)

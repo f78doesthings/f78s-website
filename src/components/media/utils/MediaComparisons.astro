@@ -143,47 +143,53 @@ function getSizeStyles(size: number) {
 <MediaComparer client:visible sources={sources} />
 
 <slot />
-<table>
-	<thead>
-		<tr>
-			<th>File</th>
-			<th>Before</th>
-			<th>After</th>
-			<th>Change</th>
-		</tr>
-	</thead>
-	<tbody>
-		{sources.map((v) => (
+<div class="table-wrapper">
+	<table>
+		<thead>
 			<tr>
-				<td>{v.mp4.name}</td>
-				<td style={getSizeStyles(v.mp4.size)}>{formatSize(v.mp4.size)}</td>
-				<td style={getSizeStyles(v.webm.size)}>{formatSize(v.webm.size)}</td>
-				<td style={getSizeChangeStyles(v.sizeChange)}>
-					{truncate(v.sizeChange, 1, false, { style: "percent", signDisplay: "exceptZero" })}
+				<th>File</th>
+				<th>Before</th>
+				<th>After</th>
+				<th>Change</th>
+			</tr>
+		</thead>
+		<tbody>
+			{sources.map((v) => (
+				<tr>
+					<td>{v.mp4.name}</td>
+					<td style={getSizeStyles(v.mp4.size)}>{formatSize(v.mp4.size)}</td>
+					<td style={getSizeStyles(v.webm.size)}>{formatSize(v.webm.size)}</td>
+					<td style={getSizeChangeStyles(v.sizeChange)}>
+						{truncate(v.sizeChange, 1, false, { style: "percent", signDisplay: "exceptZero" })}
+					</td>
+				</tr>
+			))}
+		</tbody>
+		<tfoot>
+			<tr>
+				<td>Average</td>
+				<td>{formatSize(totalMP4Size / sources.length)}</td>
+				<td>{formatSize(totalWebMSize / sources.length)}</td>
+				<td rowspan="2" style={getSizeChangeStyles(averageSizeChange)}>
+					{truncate(averageSizeChange, 1, false, { style: "percent", signDisplay: "exceptZero" })}
 				</td>
 			</tr>
-		))}
-	</tbody>
-	<tfoot>
-		<tr>
-			<td>Average</td>
-			<td>{formatSize(totalMP4Size / sources.length)}</td>
-			<td>{formatSize(totalWebMSize / sources.length)}</td>
-			<td rowspan="2" style={getSizeChangeStyles(averageSizeChange)}>
-				{truncate(averageSizeChange, 1, false, { style: "percent", signDisplay: "exceptZero" })}
-			</td>
-		</tr>
-		<tr>
-			<td>Total</td>
-			<td>{formatSize(totalMP4Size)}</td>
-			<td>{formatSize(totalWebMSize)}</td>
-		</tr>
-	</tfoot>
-</table>
+			<tr>
+				<td>Total</td>
+				<td>{formatSize(totalMP4Size)}</td>
+				<td>{formatSize(totalWebMSize)}</td>
+			</tr>
+		</tfoot>
+	</table>
+</div>
 
 <style lang="scss">
 	@use "../../../styles/utils" as *;
 	@use "../../../styles/colors" as *;
+
+	.table-wrapper {
+		overflow-x: auto;
+	}
 
 	table {
 		font: 350 size(14) var(--font-mono);

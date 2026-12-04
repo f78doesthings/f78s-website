@@ -44,10 +44,11 @@ export function createMediaContext(media: HTMLMediaElement): MediaContext | unde
 				playingMedia.value.delete(media);
 			}
 
+			const currentContext = audioContext.peek();
 			if (playingMedia.value.size > 0) {
-				await audioContext.value?.resume();
+				await currentContext?.resume();
 			} else {
-				await audioContext.value?.suspend();
+				await currentContext?.suspend();
 			}
 		};
 

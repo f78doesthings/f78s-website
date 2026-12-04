@@ -12,6 +12,8 @@ import { Signal } from "@preact/signals";
 import type { Ref, RefCallback } from "preact";
 import { useEffect, type Inputs } from "preact/hooks";
 
+export const NullComponent = () => undefined;
+
 export function wrapRefs<T>(
 	...refs: (Ref<T> | Signal<T | null> | null | undefined)[]
 ): RefCallback<T> {

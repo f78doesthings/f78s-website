@@ -36,19 +36,27 @@ export type KnownLicense = (typeof KNOWN_LICENSES)[number];
 
 export type LicenseType = "publicDomain" | "open";
 
-/** Information about a licence. */
-export interface License {
+interface BaseLicense {
 	icons?: IconComponent;
+	url?: string;
+}
+
+interface CommonLicense extends BaseLicense {
 	title: string;
-	url: string;
 	type: LicenseType;
 }
+
+interface CustomLicense extends BaseLicense {
+	message: string;
+}
+
+/** Information about a licence. */
+export type License = CommonLicense | CustomLicense;
 
 /** Information about the copyright and/or licence of a work. */
 export interface CopyrightInfo {
 	/**
-	 * The licence this work is under. If `null`, the work is considered to be copyrighted (i.e. all
-	 * rights reserved).
+	 * The licence this work is under. If `null`, the licence is considered unknown.
 	 *
 	 * @default CC-BY-SA-4.0
 	 */

@@ -5,6 +5,7 @@ pubDate: 2026-09-10T15:00:00Z
 discussionId: "Stargazer lo-fi cover part 2 (music video)"
 heroImage: ./assets/images/hero.avif
 heroCreatedIn: "2026"
+heroLicense: CC-BY-4.0
 ---
 
 import { Alert } from "../../../../components/ui/Alert.tsx";
@@ -73,14 +74,24 @@ away..._
 There have also been some other issues. For instance, every time I launch the project, the grass
 just doesn't exist, and I have to reopen the level to fix it.
 
-<MainImage src={import("./assets/images/grass-said-no.avif")} alt="" createdIn="2026">
+<MainImage
+	src={import("./assets/images/grass-said-no.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+>
 	This seems to have been patched in 5.8!
 </MainImage>
 
 Or sometimes when I save certain things, the terrain in the distance just freaks out. I somehow
 didn't have a screenshot of that, so I reproduced it just for you!
 
-<MainImage src={import("./assets/images/terrain-said-no.avif")} alt="" createdIn="2026">
+<MainImage
+	src={import("./assets/images/terrain-said-no.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+>
 	I haven't had this happen in 5.8 either, so perhaps this one is fixed too.
 </MainImage>
 
@@ -95,7 +106,12 @@ already...)</small>, Unreal Editor decided it was no longer going to render the 
 (specifically in Lit mode). That's what inspired me to write this section in the first place,
 although as it turns out, it may not have been Unreal's fault.
 
-<MainImage src={import("./assets/images/lit-mode-said-no.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/lit-mode-said-no.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 I tried many things to resolve this, including:
 
@@ -124,7 +140,12 @@ And actually, I started getting severe graphical glitches in Unlit mode instead.
 happened as recently as August 25, although now it seems to have gone away after upgrading to UE
 5.8. Well, this is just a certified Linux moment...
 
-<MainImage src={import("./assets/images/unlit-mode-said-no.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/unlit-mode-said-no.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 ### Concluding this Tangent
 
@@ -205,13 +226,23 @@ made this very easy.
 In order to get those coordinates scaled down and moving, I wrote this material function that I
 called `MF_NoiseCoords`, so I could re-use it later:
 
-<MainImage src={import("./assets/images/MF_NoiseCoords.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/MF_NoiseCoords.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 Now feed it some parameters, and out comes a position that you can give to a noise function. Notice
 it also outputs the adjusted scale; this will come in handy later. But first, stars. Interestingly,
 I found that Unreal Engine's **gradient noise** gave me the best results:
 
-<MainImage src={import("./assets/images/M_NightSky-Stars.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/M_NightSky-Stars.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 <Alert type="note">
 	The **Sequencer Time** node you see in these graphs comes from another named reroute. I talk about
@@ -250,7 +281,12 @@ though, which is why people often just make stars white. Most of us simply don't
 I do care, though. And that means it's time to add another layer of noise in the mix. I definitely
 didn't use the most correct approach for this, but it's good enough for government work:
 
-<MainImage src={import("./assets/images/M_NightSky-ColorMap.avif")} alt="" createdIn="2026">
+<MainImage
+	src={import("./assets/images/M_NightSky-ColorMap.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+>
 	There is a lot of dodgy math involved here to try and get a more reasonable colour temperature
 	range.
 </MainImage>
@@ -260,7 +296,12 @@ on
 [this algorithm from Tanner Helland](https://tannerhelland.com/2012/09/18/convert-temperature-rgb-algorithm-code.html).
 It probably didn't need to be this complex, but whatever.
 
-<MainImage src={import("./assets/images/MF_ColorFromTemperature.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/MF_ColorFromTemperature.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 Again, you multiply the final colour noise with the twinkling stars to make them coloured. Simple!
 The end result is barely noticeable though, and in hindsight I could've saturated the colours a bit.
@@ -281,7 +322,12 @@ for trying to convert to dots and lines. <i class="text-dim">I really wasn't mak
 myself.</i> I persevered though, and after a week or so I ended up with this. It's pretty scuffed in
 places, but thankfully that doesn't really matter.
 
-<MainImage src={import("./assets/images/constellations.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/constellations.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 I just found out I forgot some things, like part of Sophy's hair and possibly the stars for Oselle's
 mouth. Oops. _Good thing you can't really tell in the final music video..._
@@ -302,7 +348,12 @@ does mean it'll take a bit more effort to get them into the sky.
 First, another function. Since the constellations only cover a small portion of the sky, we need to
 start by manipulating the UVs properly, as well as creating a mask. Here's how I did that:
 
-<MainImage src={import("./assets/images/MF_Constellation-UVs.avif")} alt="" createdIn="2026">
+<MainImage
+	src={import("./assets/images/MF_Constellation-UVs.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+>
 	All functions used here are built into Unreal Engine.
 </MainImage>
 
@@ -310,13 +361,23 @@ Next up, we sample the layer textures, change their intensities and combine them
 there are 4 layers here, we only have 3, so the last one is just a black texture. You can omit it
 from the graph if you don't need a 4th layer.
 
-<MainImage src={import("./assets/images/MF_Constellation-Layers.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/MF_Constellation-Layers.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 Finally, we mask away the portion we don't need, adjust the brightness and contrast with a custom
 function (more on that later), and accumulate it with the previous constellations. We also combine
 the masks together; you'll see why in just a moment.
 
-<MainImage src={import("./assets/images/MF_Constellation-Output.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/MF_Constellation-Output.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 ##### Using Said Function
 
@@ -331,6 +392,7 @@ their speed perfectly.
 	src={import("./assets/images/M_NightSky-ConstellationInputs.avif")}
 	alt=""
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 Lastly, we call the function with a bunch of parameters to get our combined constellation output.
@@ -340,6 +402,7 @@ This involves a lot of copy-pasting, so I won't show the full graph here.
 	src={import("./assets/images/M_NightSky-ConstellationOutput.avif")}
 	alt=""
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 #### Completing the Material
@@ -352,12 +415,22 @@ Here we take everything we've made up until now, adjust their brightness and com
 use the accumulated constellation mask to hide the stars near constellations, so that they're a bit
 more clear. We also bring in the atmosphere produced by the level's `SkyAtmosphere`.
 
-<MainImage src={import("./assets/images/M_NightSky-FinalColor.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/M_NightSky-FinalColor.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 The brightness function (`MF_BrightnessSettings`) used here and in the constellation function is
 pretty simple:
 
-<MainImage src={import("./assets/images/MF_BrightnessSettings.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/MF_BrightnessSettings.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 One more thing. In order to be able to use our new material as a skybox, we need to change 2
 material properties:
@@ -384,12 +457,22 @@ artefacts in renders.
 One neat thing I did is calculate the spawn rate specifically so that the meteors would appear more
 or less in time with the beat:
 
-<MainImage src={import("./assets/images/FXS_Meteors-SpawnRate.webp")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/FXS_Meteors-SpawnRate.webp")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 The spawn rate is perhaps a bit high, so just pretend it's a meteor shower or something. I also
 whipped up another material to get the ribbon trails to look how I want them to:
 
-<MainImage src={import("./assets/images/M_MeteorTrail.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/M_MeteorTrail.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 That's all I wanted to say about the shooting stars. We just have one more topic related to the sky
 left to discuss.
@@ -405,6 +488,7 @@ Engine game here)_.</small>
 	src={import("./assets/images/MI_VolumetricCloudSettings.avif")}
 	alt=""
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 These clouds do have an effect on the overall lighting, which results in some of the images in this
@@ -423,7 +507,12 @@ would not make our low poly Paige look too out of place. Eventually I settled on
 [Cozy Nature pack on Fab](https://www.fab.com/listings/d6f25a58-a0ed-4491-be48-e764cb26cef6), which
 I then used to create this landscape:
 
-<MainImage src={import("./assets/images/landscape.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/landscape.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 I did end up tweaking a bunch of the materials from this addon, although whether I did a good job of
 that is debatable.
@@ -439,7 +528,12 @@ Of course, you can't really have an Unreal Engine project in 2026 without <TextE
 	type="gradient" class="post-processing-text">post-processing</TextEffects>. The 2 main ones we've
 got here are **bloom**...
 
-<MainImage src={import("./assets/images/PostProcessVolume-Bloom.webp")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/PostProcessVolume-Bloom.webp")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 ...and a touch of extra **vignette**. Nothing too fancy.
 
@@ -447,6 +541,7 @@ got here are **bloom**...
 	src={import("./assets/images/PostProcessVolume-Vignette.webp")}
 	alt=""
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 Oh, technically lens flares were also enabled, but they were turned down so much they might as well
@@ -477,6 +572,7 @@ curve**, and that makes it look better. I also tweaked the material settings sli
 	src={import("./assets/images/park_trash_can-TextureSettings.avif")}
 	alt=""
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 Honestly, I could've gone a bit further than this, because it still looks a bit too detailed and
@@ -487,6 +583,7 @@ adjusted the bench's material colour to match them a bit better:
 	src={import("./assets/images/park_bench-MaterialSettings.webp")}
 	alt=""
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 And the end result is... fine. Nothing to write home about. I just wanted something serviceable to
@@ -516,12 +613,22 @@ over each of them one by one.
 4. Finally, that gets multiplied with the primary noise to break it up a bit, and is then blended
    with the speckles to get our final, combined noise layer.
 
-<MainImage src={import("./assets/images/M_Concreteish-NoiseLayers.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/M_Concreteish-NoiseLayers.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 There are 2 more material functions at play here. The first (`MF_Noise`) is a simple helper function
 to make some noise:
 
-<MainImage src={import("./assets/images/MF_Noise.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/MF_Noise.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 And the second (`MF_Sigmoid`) is a crude little
 [sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function); a function that gets closer to 1
@@ -531,7 +638,12 @@ Technically it should do the same for negative numbers but approaching -1 instea
 skipped it since there are no negative numbers to be seen here. If there were, something must have
 gone seriously wrong.
 
-<MainImage src={import("./assets/images/MF_Sigmoid.avif")} alt="" createdIn="2026">
+<MainImage
+	src={import("./assets/images/MF_Sigmoid.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+>
 	The **factor** defaults to `1` if that input is disconnected. By the way, to properly handle
 	negative numbers, you should just be able to put an **Abs** node between the **input value** and
 	the **Add** node.
@@ -547,12 +659,14 @@ noise layer to blend between some material values, it's already starting to look
 		src={import("./assets/images/M_Concreteish-Level1.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	/>
 	<MainImage
 		src={import("./assets/images/M_Concreteish-Example1.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	/>
 </div>
@@ -569,12 +683,14 @@ making them more pronounced:
 		src={import("./assets/images/M_Concreteish-Level2.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	/>
 	<MainImage
 		src={import("./assets/images/M_Concreteish-Example2.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	/>
 </div>
@@ -587,12 +703,14 @@ from. With this, we can add a bit of texture to it:
 		src={import("./assets/images/M_Concreteish-Level3.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	/>
 	<MainImage
 		src={import("./assets/images/M_Concreteish-Example3.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	/>
 </div>
@@ -646,8 +764,14 @@ meaningful effect:
 		src={import("./assets/images/Paige_CtrlRig-ControlHierarchy.webp")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 	/>
-	<MainImage src={import("./assets/images/Paige_CtrlRig-Preview.avif")} alt="" createdIn="2026" />
+	<MainImage
+		src={import("./assets/images/Paige_CtrlRig-Preview.avif")}
+		alt=""
+		createdIn="2026"
+		license="CC-BY-4.0"
+	/>
 </div>
 
 I then selected every control <small>(except for the purple face selector ones, we'll get there when
@@ -658,7 +782,12 @@ name. The rig I used also had generic names for them, which made this naming pro
 But now I can use those carefully crafted control names to retrieve the correct bone for each
 control in the item array, and transform that bone accordingly:
 
-<MainImage src={import("./assets/images/Paige_CtrlRig-SolveBones.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/Paige_CtrlRig-SolveBones.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 This is a bit of a cursed approach, but it _mostly_ works. Now we can start animating Paige inside
 Unreal Engine, with the same technology used to create the music video itself:
@@ -686,7 +815,12 @@ Unreal Engine, we can materialize a camera out of thin air with the press of a b
 mere mortals have to spend our hard-earned money on one. Although these days we're just carrying
 around smartphones in our pockets that happen to have decent cameras...
 
-<MainImage src={import("./assets/images/Sequencer-CameraButton.webp")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/Sequencer-CameraButton.webp")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 I made it so that this camera would very slowly move and rotate over time. So slowly, in fact, that
 it probably took you a while to notice it was even moving. And if you didn't notice at all, try
@@ -695,7 +829,12 @@ scrubbing through the video. That should make it obvious.
 One cool trick we can do with this new camera is **animating the exposure compensation** to create a
 fade effect, like so:
 
-<MainImage src={import("./assets/images/LS_Stargazer-Exposure.avif")} alt="" createdIn="2026">
+<MainImage
+	src={import("./assets/images/LS_Stargazer-Exposure.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+>
 	Make sure to use a curve like the one shown here, especially for longer fades. Otherwise, it'll
 	stay dark for too long, which doesn't feel natural.
 </MainImage>
@@ -720,6 +859,7 @@ You can set the Sequencer's clock source to **Audio** to try and combat this:
 <VideoPlayer
 	src={import("./assets/video/Sequencer-AudioClock.webm")}
 	createdIn="2026"
+	license="CC-BY-4.0"
 	visualizer="never"
 />
 
@@ -770,13 +910,19 @@ sequence's current time in seconds.
 	src={import("./assets/images/LS_Stargazer-SequencerTime.avif")}
 	alt=""
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 Now it's just a matter of referencing this in any materials we want to stay in sync with the
 sequence, and using it in place of the Time node. This is where that **Sequencer Time** node
 originates from in previous graphs.
 
-<MainImage src={import("./assets/images/M_NightSky-SequencerTime.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/M_NightSky-SequencerTime.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 ##### The Remainders
 
@@ -891,7 +1037,13 @@ darker than it's supposed to. It's most noticeable in parts of the image that we
 begin with.
 
 <div class="side-by-side">
-	<MainImage src={import("./assets/images/Comparison-UE.avif")} alt="" createdIn="2026" width={480}>
+	<MainImage
+		src={import("./assets/images/Comparison-UE.avif")}
+		alt=""
+		createdIn="2026"
+		license="CC-BY-4.0"
+		width={480}
+	>
 		PNG exported from Unreal Engine (likely has different lighting, and don't ask me why the camera
 		angle changed...)
 	</MainImage>
@@ -899,11 +1051,18 @@ begin with.
 		src={import("./assets/images/Comparison-Local.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={480}
 	>
 		Screenshot of local video file
 	</MainImage>
-	<MainImage src={import("./assets/images/Comparison-YT.avif")} alt="" createdIn="2026" width={480}>
+	<MainImage
+		src={import("./assets/images/Comparison-YT.avif")}
+		alt=""
+		createdIn="2026"
+		license="CC-BY-4.0"
+		width={480}
+	>
 		Screenshot from YouTube
 	</MainImage>
 </div>
@@ -930,7 +1089,12 @@ you want to learn more. This approach calls for very specific material parameter
 create my own material for each facial feature, all with unique parameter names. Thankfully it's not
 that difficult. Here's what one of them looks like:
 
-<MainImage src={import("./assets/images/M_Paige_Mouth.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/M_Paige_Mouth.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 Keep in mind each spritesheet for Paige's facial features has a different number of sprites in them.
 The **B** value of the **Divide** node needs to be changed depending on how many of them it has.
@@ -941,7 +1105,12 @@ I might as well show the control rig graph for the facial features while I'm at 
 just adds `" X"` or `" Y"` to the control name, and adjusts the curve with that name (and therefore
 material parameter).
 
-<MainImage src={import("./assets/images/Paige_CtrlRig-SolveCurves.avif")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/Paige_CtrlRig-SolveCurves.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 ### Composing the Image
 
@@ -961,6 +1130,7 @@ look very bad from this particular angle:
 		src={import("./assets/images/HeroComparison-OldLighting.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	>
 		Old lighting
@@ -969,6 +1139,7 @@ look very bad from this particular angle:
 		src={import("./assets/images/HeroComparison-VirtualShadows.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	>
 		New lighting
@@ -989,6 +1160,7 @@ but it's there.
 		src={import("./assets/images/HeroComparison-VirtualShadows.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	>
 		Before
@@ -997,6 +1169,7 @@ but it's there.
 		src={import("./assets/images/HeroComparison-RayTracedShadows.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	>
 		With ray traced shadows
@@ -1013,6 +1186,7 @@ the shadows a lot smoother, but that honestly has such a vibe, so I kept it. Tak
 		src={import("./assets/images/HeroComparison-VirtualShadows.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	>
 		With virtual shadow maps
@@ -1021,6 +1195,7 @@ the shadows a lot smoother, but that honestly has such a vibe, so I kept it. Tak
 		src={import("./assets/images/HeroComparison-Final.avif")}
 		alt=""
 		createdIn="2026"
+		license="CC-BY-4.0"
 		width={540}
 	>
 		The final image, without them
@@ -1039,12 +1214,18 @@ Now that everything is set up, we can simply use the **Quick Render** feature to
 	src={import("./assets/images/QuickRender-Button.webp")}
 	alt="The Quick Render dropdown"
 	createdIn="2026"
+	license="CC-BY-4.0"
 />
 
 Going into the settings lets us tweak the image resolution. I went with 2700 × 2160 here; going any
 wider would be redundant with the way this hero image is composed.
 
-<MainImage src={import("./assets/images/QuickRender-Settings.webp")} alt="" createdIn="2026" />
+<MainImage
+	src={import("./assets/images/QuickRender-Settings.webp")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+/>
 
 I also used a custom render graph. It's essentially the same as the default graph, but with 2
 changes. First is that it exports a `.png` instead of a `.jpg`. Not that it's needed, since the
@@ -1056,7 +1237,12 @@ helps to reduce most of the remaining artefacts, mainly around the grass, since 
 rudely keeps going through the warm-up frames. Again, perfectionist here. This does make it take
 longer to export, but because it's just a single frame, it's not a big deal.
 
-<MainImage src={import("./assets/images/QuickRender-Graph.avif")} alt="" createdIn="2026">
+<MainImage
+	src={import("./assets/images/QuickRender-Graph.avif")}
+	alt=""
+	createdIn="2026"
+	license="CC-BY-4.0"
+>
 	The changed nodes have been highlighted in yellow.
 </MainImage>
 
@@ -1071,7 +1257,12 @@ straight cut, it's diagonal instead.
 <Alert type="tip">
 	If you combine the left half from this part's hero image with the right half of part 1's, you get
 	the full music video shot I used:
-	<MainImage src={import("./assets/images/heroes-combined.avif")} alt="" createdIn="2026">
+	<MainImage
+		src={import("./assets/images/heroes-combined.avif")}
+		alt=""
+		createdIn="2026"
+		license="CC-BY-4.0"
+	>
 		I had to go edit part 1's hero image just for that, because the screenshot used to be offset...
 	</MainImage>
 </Alert>

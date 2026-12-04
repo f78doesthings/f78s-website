@@ -12,6 +12,7 @@ import { useRef, useState } from "preact/hooks";
 import { AudioPlayerClient } from "../../../components/media/audio/AudioPlayerClient";
 import { VideoPlayerClient } from "../../../components/media/video/VideoPlayerClient";
 import { formatSize, truncate } from "../../../scripts/utils";
+import type { CopyrightInfo } from "../../../types";
 
 import styles from "./MediaComparer.module.scss";
 
@@ -47,6 +48,9 @@ export function MediaComparer({ sources }: Props) {
 		ref: mp4Player,
 		src: source?.mp4.src ?? "",
 		loop: true,
+		createdIn: "2026",
+		license: null,
+
 		onDurationChange: (ev) => setMP4Duration(ev.currentTarget.duration),
 		onTimeUpdate: (ev) => {
 			if (linked && !ev.currentTarget.paused && !ev.currentTarget.ended && webmPlayer.current) {
@@ -54,12 +58,15 @@ export function MediaComparer({ sources }: Props) {
 			}
 		},
 		onPlay: () => webmPlayer.current?.pause(),
-	} satisfies MediaHTMLAttributes;
+	} satisfies MediaHTMLAttributes & CopyrightInfo;
 
 	const webmProps = {
 		ref: webmPlayer,
 		src: source?.webm.src ?? "",
 		loop: true,
+		createdIn: "2026",
+		license: null,
+
 		onDurationChange: (ev) => setWebMDuration(ev.currentTarget.duration),
 		onTimeUpdate: (ev) => {
 			if (linked && !ev.currentTarget.paused && !ev.currentTarget.ended && mp4Player.current) {
@@ -67,7 +74,7 @@ export function MediaComparer({ sources }: Props) {
 			}
 		},
 		onPlay: () => mp4Player.current?.pause(),
-	} satisfies MediaHTMLAttributes;
+	} satisfies MediaHTMLAttributes & CopyrightInfo;
 
 	return (
 		<div class="bordered-section">

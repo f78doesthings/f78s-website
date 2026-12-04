@@ -124,7 +124,7 @@ export function AudioPlayerClient({
 			<MediaControls
 				class={styles.controls}
 				media={mediaConnection}
-				download={props.license !== null ? src : undefined}
+				download={props.license !== "ARR" ? src : undefined}
 				mediaRoot={root}
 				clickTarget={contentContainer}
 				mediaAnimation={mediaAnimation}
