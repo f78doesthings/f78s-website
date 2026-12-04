@@ -1,0 +1,203 @@
+---
+title: "Unification"
+size: major
+---
+
+import { Alert } from "../../../components/ui/Alert.tsx";
+import { PaigePage } from "../../../pages/projects/paigeos-2000/_components/ui/PaigePage.tsx";
+import MediaComparisons from "../../../components/media/utils/MediaComparisons.astro";
+import MainImage from "../../../components/media/MainImage.astro";
+
+This update has been in the works for a _long_ time <small>(as you can see by the
+[commit history](#commits))</small>, but it kept getting pushed back due to me dealing with a bunch
+of medical things. But let's not talk about that right now. You came here to see what this update
+brings. Which turns out to be quite a lot, hence why it's the first pre-release to be marked as a
+**major update**!
+
+### PaigeOS 2000 Parity
+
+The [PaigeOS 2000 project <PaigePage client:idle />](/projects/paigeos-2000) got another sizeable
+update, achieving better parity with the real PaigeOS 2000.
+
+#### Much Better Borders
+
+Firstly, the **3D borders** have been **revamped** again. I had previously used
+[native CSS border styles](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-style),
+but these are **not standardized** across browsers. Because I currently use Vivaldi, a
+Chromium-based browser, I had unknowingly designed the borders around WebKit's standards, which
+caused the borders to look horrific in Firefox.
+
+Now, these borders are defined using **multiple sets of solid borders**. Not only does this give me
+**precise control** over each side's colour, allowing me to better replicate Windows 2000's borders,
+they should now **look good in all major browsers**!
+
+<MainImage
+	src={import("./assets/images/border-comparison.webp")}
+	alt="A comparison between the different border versions"
+	createdIn="2026"
+/>
+
+It's not a pixel perfect recreation, but that's not my goal. I'm just going for something that's
+pretty close. And I'd say this is more than close enough.
+
+#### Explorer Navigation
+
+Secondly, I've finally added the missing **navigation buttons** to Explorer. Most of these are
+disabled though, either because they are out of scope for this silly project page, or due to browser
+limitations preventing me from implementing them.
+
+At this time, the **Back** and **Forward** buttons should work (aside from their dropdowns), along
+with the **Refresh** and **Home** buttons that only show up when you're treating Explorer like a web
+browser.
+
+As part of this, the icons of disabled buttons have been given a pseudo-3D look, using nothing but
+CSS filters and blending. They're far from perfect, but it's an improvement
+nonetheless.<br /><small>It seems this slipped my mind when writing the commit message, but it's too
+late to fix it now.</small>
+
+#### The Finishing Touches
+
+Thirdly, the **custom cursors** that were introduced in
+[PaigeOS 2000's 0.0.1.0 update](https://gitlab.com/f78doesthings/PaigeOS-2000/-/releases/0.0.1.0)
+have made their way to the project page. Although they may not always work, possibly due to more
+browser fallacies. They seem to work better in Firefox, ironically.<br /><small>_Thanks again to
+Home Paige Discord member Gwainexe for contributing these to PaigeOS 2000!_</small>
+
+The changes are getting smaller at this point, so let us rapid fire through them.
+
+- The Preferences dialogue now doesn't look as out of place, thanks to the new PaigeOS styles for
+  preferences.
+- Windows now have custom resize handles, which are more touch-friendly. Though, they behave a bit
+  strange at times. I'm not sure why.
+- The WebKit-only scrollbars have been removed for now, as they are annoying to work with. _I should
+  really just make proper custom ones._
+- And maybe more things that I forgot.
+
+That's all I have to say about the PaigeOS 2000 page. Let's talk about the changes for the rest of
+the website.
+
+### The Website Itself
+
+I know Home Paige may not be everyone's cup of tea. Luckily for you, the core website got quite a
+few solid improvements as well.<br /><small>_But this won't change the fact that the majority of
+this website still heavily revolves around Home Paige._</small>
+
+#### Gradients Galore
+
+The first change is actually visible directly above this sentence. Can you see it? **Headings** now
+have a subtle **gradient**, just like the site logo! Speaking of which, it now always looks the same
+no matter if you're in Immersive Mode or not. Because it doesn't move, it shouldn't really impact
+performance anyway.
+
+Moving right along, **collapsibles** <small>(such as the [commit history](#commits) at the bottom of
+this page)</small> have joined the **gradient border** club, along with [preferences](/preferences)
+and **horizontal rules** <small>(like the line below)</small>. The media comparison section below
+also re-uses the same radial border style as collapsibles.
+
+<Alert type="tip">
+	Alert boxes now also have gradients. And if you're in Immersive Mode, they even get a bit of glow!
+	<small>_Can you tell I'm a fan of gradients?_</small>
+</Alert>
+
+There were a few more minor visual changes, like the top bar now being a bit more transparent in
+Immersive Mode, and badges also getting some glow. But I'll stop mentioning them now, because these
+release notes are long enough as they are.
+
+---
+
+#### Media Enhancements
+
+The [visualizer playground](/misc/visualizer) has received several small, but welcome improvements:
+
+- Pausing will now reset the volume meter again, as it should.
+- The microphone and system audio inputs should now detect when you stop capturing through other
+  means.
+- You can now press Escape to remove the file drop overlay, in case it gets stuck.
+- A few disclaimers have been updated.
+- My most recent Home Paige lo-fi cover,
+  [hot off the press](https://soundcloud.com/f78music/hot-off-the-press?in=f78music/sets/home-paige-covers),
+  has been added as a demo song. <small><small>_Okay, that one's still Home Paige
+  related..._</small></small>
+
+Media players now also let you choose whether the browser should try to **preserve audio pitch**
+when you adjust the **playback speed**, which is what they normally do. Disabling it will cause the
+pitch to shift with the playback speed, like changing the speed of a tape. I've turned this option
+off by default for audio players, for more musical results.
+
+But what's more important is that the website is transitioning from **MP4**
+{/* oxfmt-ignore */}<span class="text-dim">(H.264/AAC)</span> to **WebM** {/* oxfmt-ignore */}<span class="text-dim">(VP9/Opus)</span>
+media, to better align with modern browser support. I've increased the **bitrates** by **±33%** as
+well, which should add up to a pretty significant bump in fidelity! _Just mind your data usage._
+
+|                   | Before (MP4) | After (WebM)   |
+| ----------------- | ------------ | -------------- |
+| **Video codec**   | H.264        | VP9            |
+| **Video quality** | CRF 28       | CRF 38^1^      |
+| **Audio codec**   | AAC          | Opus           |
+| **Audio quality** | 128kbps CBR  | 160kbps VBR^2^ |
+
+<small>
+
+^1^: Despite this being a lower number (lower CRF = lower quality), because `libvpx-vp9` uses a
+different CRF scale than `libx264`, the quality and bitrate are still noticeably higher. See the
+comparisons and file sizes below.
+
+^2^: The actual bitrate is typically a bit higher than this.
+
+</small>
+
+Since the old MP4 versions will forever remain in the Git repository, that gives me an opportunity
+to add side-by-side comparisons. So here you go! Just pick a file below, and you'll be comparing in
+no time.
+
+<MediaComparisons>
+	And if that wasn't enough, I've got a table here that contains every single file size. You're
+	welcome, data nerds!
+</MediaComparisons>
+
+<small>This page uses decimal (SI) units, meaning 1 MB = 1,000 kB = 1,000,000 bytes.</small>
+
+#### The Navigation Experience
+
+I've made a few additions to **keyboard navigation**, however I also don't really know what good
+keyboard navigation is like. You'll have to judge whether these are actually improvements or not.
+
+- A "Skip to main content" button has been added, which, of course, skips the navigation bars and
+  moves keyboard focus to the actual page content. It'll show up when you press Tab for the first
+  time.
+- Opening one of the sidebars will now move keyboard focus to it.
+- Links are now selectable by pressing Tab, though I'm not entirely sure if this is correct.
+
+<small>
+	Do note that pressing Tab while in the top bar will make the page scroll up for some reason. I'll
+	have to try and find a fix for this later.
+</small>
+
+Aside from keyboard navigation, I tweaked how the table of contents determines which headings are
+currently active, and made it more consistent with the automatic address hash changes. I also gave a
+few updates to **banners**:
+
+- Banners that announce new versions of the website have been unified across stable and development
+  versions.
+- Their dismiss buttons were changed to a more standard X icon.
+- Clicking links in banners will now also dismiss the banner.
+- For testers, running `tools.resetBanners()` in the developer console will now reset banners
+  immediately, instead of requiring you to refresh the page.
+
+#### Version Completion
+
+These version pages have received a few noteworthy additions too, making them feel more complete.
+Complete enough for me to stop marking them as a beta.
+
+For example, you probably noticed the new **reading time** for [release notes](#release-notes), as
+well as the added **table of contents** sidebar for versions that have release notes. And now that
+you're down here, you can also see that the [commit history](#commits) now displays the **number of
+commits** that have been made.
+
+I've also brought over the [comments section](#comments) to these version pages, however, do note
+that **old comments may temporarily disappear** due to an ongoing issue with GitHub Discussions. See
+[this notice I added to the v0.4.0 release notes](/version/0.4.0#github-discussions-broke) for more
+information.
+
+And to wrap things up, I went back and assigned more detailed version information to all older
+versions. That way the [version list](/version#version-list) looks more complete as well.

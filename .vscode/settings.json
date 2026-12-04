@@ -26,6 +26,9 @@
 	// Don't bother using this extension's spell check,
 	// because it creates too many false positives in MDX files
 	"ltex.disabledRules": { "en-GB": ["MORFOLOGIK_RULE_EN_GB"] },
+	"ltex.hiddenFalsePositives": {
+		"en-GB": ["{\"rule\":\"APOSTROPHE_IN_DATES\",\"sentence\":\"(Windows|PaigeOS) 2000's\"}"]
+	},
 
 	// Copyright (WIP, requires psioniq File Header)
 	"psi-header.config": {

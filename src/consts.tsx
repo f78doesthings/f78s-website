@@ -41,7 +41,7 @@ import type {
 /** Whether this is an in-development build of the website. */
 export const IS_DEV = import.meta.env.DEV || GIT_BRANCH !== "main";
 
-export const SITE_TITLE = "f78's website";
+export const SITE_TITLE = "f78's place";
 export const SITE_DESCRIPTION = "Hi! I'm f78, a 22-year-old guy from Belgium who does things.";
 export const SITE_LANGUAGE = "en-GB-oxendict";
 export const SITE_AUTHOR = "f78";

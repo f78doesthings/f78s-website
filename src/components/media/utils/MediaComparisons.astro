@@ -16,55 +16,55 @@ import { type ComparisonFile, type ComparisonSource, MediaComparer } from "./Med
 
 const sourceMap = [
 	[
-		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/audio/*.m4a", {
+		import.meta.glob<string>("/src/content/blog/gaze-upon-the-stars/assets/audio/*.m4a", {
 			eager: true,
 			import: "default",
 		}),
-		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/audio/*.webm", {
-			eager: true,
-			import: "default",
-		}),
-	],
-	[
-		import.meta.glob<string>("../../../content/blog/starting-up/assets/audio/*.m4a", {
-			eager: true,
-			import: "default",
-		}),
-		import.meta.glob<string>("../../../content/blog/starting-up/assets/audio/*.webm", {
+		import.meta.glob<string>("/src/content/blog/gaze-upon-the-stars/assets/audio/*.webm", {
 			eager: true,
 			import: "default",
 		}),
 	],
 	[
-		import.meta.glob<string>("../../../pages/projects/paigeos-2000/assets/audio/*.m4a", {
+		import.meta.glob<string>("/src/content/blog/starting-up/assets/audio/*.m4a", {
 			eager: true,
 			import: "default",
 		}),
-		import.meta.glob<string>("../../../pages/projects/paigeos-2000/assets/audio/*.webm", {
+		import.meta.glob<string>("/src/content/blog/starting-up/assets/audio/*.webm", {
 			eager: true,
 			import: "default",
 		}),
 	],
 	[
-		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/video/*.mp4", {
+		import.meta.glob<string>("/src/pages/projects/paigeos-2000/assets/audio/*.m4a", {
 			eager: true,
 			import: "default",
 		}),
-		import.meta.glob<string>("../../../content/blog/gaze-upon-the-stars/assets/video/*.webm", {
+		import.meta.glob<string>("/src/pages/projects/paigeos-2000/assets/audio/*.webm", {
+			eager: true,
+			import: "default",
+		}),
+	],
+	[
+		import.meta.glob<string>("/src/content/blog/gaze-upon-the-stars/assets/video/*.mp4", {
+			eager: true,
+			import: "default",
+		}),
+		import.meta.glob<string>("/src/content/blog/gaze-upon-the-stars/assets/video/*.webm", {
 			eager: true,
 			import: "default",
 		}),
 	],
 	[
 		import.meta.glob<string>(
-			"../../../content/blog/gaze-upon-the-stars/music-video/assets/video/*.mp4",
+			"/src/content/blog/gaze-upon-the-stars/music-video/assets/video/*.mp4",
 			{
 				eager: true,
 				import: "default",
 			},
 		),
 		import.meta.glob<string>(
-			"../../../content/blog/gaze-upon-the-stars/music-video/assets/video/*.webm",
+			"/src/content/blog/gaze-upon-the-stars/music-video/assets/video/*.webm",
 			{
 				eager: true,
 				import: "default",
@@ -76,7 +76,7 @@ const sourceMap = [
 console.debug();
 
 async function getStats(filePath: string, src: string): Promise<ComparisonFile> {
-	const resolvedPath = path.resolve(import.meta.dirname, filePath);
+	const resolvedPath = path.join(process.cwd(), filePath);
 	const stats = await fs.stat(resolvedPath);
 	return {
 		src,

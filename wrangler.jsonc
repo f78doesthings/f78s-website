@@ -1,7 +1,7 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "f78s-website",
-	"compatibility_date": "2026-06-24",
+	"compatibility_date": "2026-12-04",
 	"send_metrics": false,
 	"assets": {
 		"directory": "./dist",
@@ -11,5 +11,6 @@
 	"dev": {
 		"ip": "0.0.0.0",
 		"port": 4321,
+		"local_protocol": "https",
 	},
 }

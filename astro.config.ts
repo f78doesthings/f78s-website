@@ -106,6 +106,9 @@ export default defineConfig({
 		}),
 	},
 	vite: {
+		build: {
+			sourcemap: !import.meta.env.DEV,
+		},
 		server: {
 			// Crash if port is in use
 			strictPort: true,
@@ -127,12 +130,12 @@ export default defineConfig({
 		processor: satteri({
 			features: {
 				directive: true,
-				headingAttributes: true,
+				attributes: true,
 				smartPunctuation: true,
 				superscript: true,
 				subscript: true,
 				definitionList: true,
-				attributes: true,
+				math: true,
 				rawHtml: true,
 			},
 			hastPlugins: [satteriHastExternalLinks()],
